@@ -1,3 +1,10 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-mulish: 'Mulish', sans-serif;
+  --font-fira: 'Fira Code', monospace;
+}
+
 /* Universal Style Reset */
 
 /* Reset all margins and paddings */

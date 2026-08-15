@@ -3,55 +3,54 @@
 @theme {
   --font-mulish: 'Mulish', sans-serif;
   --font-fira: 'Fira Code', monospace;
+  --shadow-input: 0px 2px 3px -1px rgba(0, 0, 0, 0.1),
+    0px 1px 0px 0px rgba(25, 28, 33, 0.02),
+    0px 0px 0px 1px rgba(25, 28, 33, 0.08);
 }
 
-/* Universal Style Reset */
+/* Resets in @layer base so future Tailwind utilities still work */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-/* Reset all margins and paddings */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  /* overflow-x: hidden;
-  overflow-y: visible; */
-}
+  ul,
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
 
-/* Reset font styles */
-body {
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-}
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 
-/* Reset list styles */
-ul,
-ol {
-  list-style: none;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: normal;
+    margin: 0;
+  }
 
-/* Reset anchor styles */
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* Reset heading styles */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: normal;
-}
-
-/* Reset form styles */
-input,
-textarea,
-button {
-  border: none;
-  outline: none;
+  input,
+  textarea,
+  button {
+    border: none;
+    outline: none;
+  }
 }
 
 /* Font Styles */
@@ -145,6 +144,23 @@ button {
 }
 
 /* General Styles */
+/* Font Styles (from Portfolio-2024 structure) */
+
+.fira-code-reg {
+  font-family: "Fira Code", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.mulish-reg {
+  font-family: "Mulish", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* General Styles */
 
 :root {
   font-size: 16px;
@@ -154,12 +170,13 @@ button {
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 .container {
+  width: 100%;
   max-width: 1300px;
   margin: 0 auto;
+  padding-inline: 1.25rem;
 }
 
 body {
@@ -298,26 +315,107 @@ header {
   overflow: hidden;
 }
 
+/* Legacy Portfolio-2024 nav layout — kept unused; Aceternity Navbar owns positioning now.
+nav {
+  left: 25%;
+  right: 25%;
+  position: fixed;
+  z-index: 300;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+*/
+
+.nav-wrapper {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  min-height: 4.7rem;
+  border-radius: 4rem;
+  width: 40rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: visible;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+  overflow: visible;
+  font-size: 1rem;
+}
+
+.list-item {
+  position: relative;
+  cursor: pointer;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-dropdown {
+  cursor: auto;
+  position: absolute;
+  background-color: black;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.8rem;
+  text-wrap: nowrap;
+  margin-top: 2.8rem;
+  transition: all 0.23s ease-in-out;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-dropdown-ul {
+  margin: 0rem 1rem;
+  overflow: hidden;
+  min-width: 6.5rem;
+}
+
+.nav-dropdown ul li {
+  margin-top: 1rem;
+  text-wrap: nowrap;
+}
+
+.nav-dropdown li:last-child {
+  margin-bottom: 1rem;
+}
+
+.nav-dropdown ul li a {
+  text-wrap: nowrap;
+}
+
 /* Main General Styles */
 
 .main-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
   padding-top: 4rem;
   font-size: 3.6rem;
   font-weight: 800;
-  margin: 1rem 0;
-  position: relative;
-  overflow: visible;
-  margin-bottom: 4.5rem;
+  margin: 1rem 0 4.5rem;
+  overflow: hidden;
+}
+
+.main-heading__text {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .main-heading::after {
   content: '';
-  position: absolute;
+  flex: 1 1 auto;
+  min-width: 2rem;
+  height: 3px;
   background-color: #aa83ff;
-  width: 100%;
-  margin-left: 2rem;
-  padding: 1.5px;
-  bottom: 25%;
   opacity: 0.5;
 }
 
@@ -337,11 +435,7 @@ header {
 }
 
 .about-content {
-  display: flex;
   min-width: 1rem;
-  align-items: center;
-  justify-content: center;
-  gap: 3.5rem;
 }
 
 .about-head {
@@ -386,8 +480,6 @@ header {
 /* Skills Section */
 
 .skills-wrapper {
-  display: flex;
-  justify-content: space-between;
   overflow: visible;
 }
 
@@ -493,17 +585,18 @@ header {
 /* Projects Section */
 
 .project-format {
-  grid-column: span 1;
-  max-width: 37.5rem;
-  margin: 1.25rem;
+  max-width: 100%;
+  margin: 0;
   border: 0.125rem solid rgb(229, 231, 235, 0.25);
   border-radius: 1%;
 }
 
 .project-image {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
 .project-img-format {
@@ -511,11 +604,7 @@ header {
   z-index: 0;
   width: 100%;
   height: 15.625rem;
-}
-
-.transition-opacity {
-  opacity: 15%;
-  transition: all 0.3s;
+  transition: opacity 0.4s ease;
 }
 
 .project-text {
@@ -544,39 +633,64 @@ header {
 
 .project-button {
   cursor: pointer;
-  display: flex;
-  gap: 0.3rem;
-  margin: 0.8rem;
-  border: 0.2rem solid #aa83ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem;
+  border: 0.15rem solid #aa83ff;
   border-radius: 0.625rem;
-  padding: 0.3rem 0.625rem;
+  padding: 0.45rem 0.75rem;
   font-weight: bold;
   color: #aa83ff;
+  background: rgba(0, 0, 0, 0.55);
+  transition: color 0.3s, background-color 0.3s;
 }
 
-.project-button-icon {
-  color: #aa83ff !important;
+.project-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
 }
 
 .project-button:hover {
   color: white;
-  transition: all 0.3s;
   background-color: #aa83ff;
+}
+
+.project-button.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.project-button.is-disabled:hover {
+  color: inherit;
+  background-color: transparent;
 }
 
 .project-button-wrapper {
   z-index: 10;
   position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   opacity: 0;
   visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  pointer-events: none;
 }
 
-.projects-container {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.project-image:hover .project-button-wrapper,
+.project-button-wrapper.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.project-image:hover .project-img-format,
+.project-image.is-dimmed .project-img-format {
+  opacity: 0.15;
 }
 
 /* Contact Section */
@@ -657,58 +771,9 @@ footer {
 
 /* Sidebar Styles */
 
-.email-sidebar {
-  transform: rotate(90deg);
-  overflow: visible;
-  position: fixed;
-  right: 3rem;
-  bottom: 19rem;
-  z-index: 3000;
-  font-size: 1.2rem;
-  color: #949597;
-  letter-spacing: 0.1rem;
-}
-
-.email-sidebar::after {
-  content: '';
-  position: absolute;
-  height: 3px;
-  width: 100%;
-  top: 50%;
-  margin-left: 2rem;
-  background-color: #503e79;
-}
-
-.social-sidebar {
-  position: fixed;
-  left: 8.5rem;
-  bottom: 12rem;
-  z-index: 300;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  overflow: visible;
-}
-
-.social-sidebar::after {
-  content: '';
-  position: absolute;
-  height: 15rem;
-  width: 3px;
-  left: 50%;
-  margin-top: 17.6rem;
-  background-color: #503e79;
-}
-
-.social-sidebar svg {
-  width: 2.4rem;
-  height: 2.4rem;
-  color: #949597;
-}
-
 .sidebars {
   opacity: 0;
-  transition: all 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .fade-in,
@@ -741,10 +806,6 @@ footer {
 }
 
 @media screen and (max-width: 1400px) {
-  .sidebars {
-    display: none;
-  }
-
   :root {
     font-size: 13px;
   }
@@ -779,24 +840,11 @@ footer {
     max-width: 700px;
   }
 
-  .about-content {
-    flex-direction: column;
-    align-items: baseline;
-    justify-content: baseline;
-  }
-
   .about-head {
-    max-width: 100rem;
-    display: flex;
-    flex-direction: column;
     border-right: none;
     padding-right: 0;
     padding-bottom: 3.5rem;
     border-bottom: 2px solid #aa83ff5d;
-  }
-
-  .about-paragraph {
-    max-width: 100rem;
   }
 
   .about-head h3 {
@@ -815,11 +863,6 @@ footer {
     font-size: 1.4rem;
   }
 
-  .skills-wrapper {
-    flex-direction: column;
-    align-items: center;
-  }
-
   .skill {
     padding: 3px;
     border-radius: 3.7rem;
@@ -828,8 +871,9 @@ footer {
   .skill-container {
     padding: 1.5rem;
     max-width: 50rem;
-    width: 60vw;
-    height: 32rem;
+    width: min(60vw, 32rem);
+    height: auto;
+    min-height: 22rem;
     overflow: visible;
     transition: all 0.3s;
   }
@@ -852,8 +896,8 @@ footer {
   }
 
   .project-format {
-    grid-column: span 2;
-    max-width: 100rem;
+    max-width: 100%;
+    margin-inline: 0;
   }
 
   .project-img-format {
@@ -897,6 +941,19 @@ footer {
 
   footer {
     font-size: 1.35rem;
+  }
+
+  .nav-list {
+    font-size: 1.3rem;
+  }
+
+  .nav-dropdown {
+    font-size: 1.2rem;
+  }
+
+  .nav-wrapper {
+    min-height: 5.2rem;
+    width: 40rem;
   }
 
   @media screen and (max-width: 750px) {
@@ -980,6 +1037,7 @@ footer {
     .skill-container {
       width: 32rem;
     }
+
   }
 
   @media screen and (max-width: 380px) {

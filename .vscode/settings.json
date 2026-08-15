@@ -1,0 +1,6 @@
+{
+  "eslint.validate": ["javascript", "javascriptreact", "astro"],
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "npm.packageManager": "pnpm",
+  "npm.autoDetect": "off"
+}

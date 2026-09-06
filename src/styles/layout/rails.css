@@ -142,7 +142,7 @@
   gap: var(--space-2);
   padding: 0.15rem 0.2rem;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-meta);
   letter-spacing: var(--track-label);
   color: var(--ink-dim);
   text-decoration: none;
@@ -174,12 +174,7 @@
 
 @media (max-width: 800px) {
   .site-nav__name {
-    font-size: 0.86rem;
-  }
-
-  :is(.site-nav--hero.is-compact, html.nav-compact .site-nav--hero)
-    .site-nav__name {
-    font-size: 0.7rem;
+    font-size: var(--fs-small);
   }
 }
 

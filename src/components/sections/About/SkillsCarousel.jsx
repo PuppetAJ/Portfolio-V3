@@ -30,7 +30,7 @@ const ROW_A = [
   { name: 'CSS', Icon: SiCss },
   { name: 'JavaScript', Icon: SiJavascript },
   { name: 'Python', Icon: SiPython },
-  { name: 'React', Icon: SiReact },
+  { core: true, name: 'React', Icon: SiReact },
   { name: 'Next.js', Icon: SiNextdotjs },
   { name: 'Astro', Icon: SiAstro },
   { name: 'Tailwind', Icon: SiTailwindcss },
@@ -39,12 +39,12 @@ const ROW_A = [
 ];
 
 const ROW_B = [
-  { name: 'Node.js', Icon: SiNodedotjs },
+  { core: true, name: 'Node.js', Icon: SiNodedotjs },
   { name: 'Express', Icon: SiExpress },
-  { name: 'PostgreSQL', Icon: SiPostgresql },
+  { core: true, name: 'PostgreSQL', Icon: SiPostgresql },
   { name: 'MongoDB', Icon: SiMongodb },
   { name: 'Docker', Icon: SiDocker },
-  { name: 'Kubernetes', Icon: SiKubernetes },
+  { core: true, name: 'Kubernetes', Icon: SiKubernetes },
   { name: 'Linux', Icon: SiLinux },
   { name: 'Nginx', Icon: SiNginx },
   { name: 'Apache', Icon: SiApache },
@@ -63,10 +63,14 @@ function StackRow({ items, reverse = false }) {
       className={reverse ? 'about-stack__row is-reverse' : 'about-stack__row'}
     >
       <div className="about-stack__track">
-        {slides.map(({ name, Icon }, index) => (
+        {slides.map(({ name, Icon, core }, index) => (
           <div
             key={`${name}-${index}`}
-            className="about-stack__item cursor-target"
+            className={
+              core
+                ? 'about-stack__item is-core cursor-target'
+                : 'about-stack__item cursor-target'
+            }
           >
             <Icon className="about-stack__icon" aria-hidden="true" />
             <span>{name}</span>

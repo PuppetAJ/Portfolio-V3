@@ -53,7 +53,7 @@ const {
     <h3 class="work-case__title">
       <DecryptHeading client:visible text={title} delay={220} />
     </h3>
-    <p class="work-case__lede" data-reveal>{lede}</p>
+    <p class="work-case__lede t-lede" data-reveal set:html={lede} />
 
     <div class="work-case__spec-slot" data-reveal="block">
       <div class="glass-panel work-case__spec-panel">
@@ -81,7 +81,7 @@ const {
     </div>
 
     <ul class="work-case__points" data-reveal>
-      {points.map((point) => <li>{point}</li>)}
+      {points.map((point) => <li class="t-body">{point}</li>)}
     </ul>
   </div>
 

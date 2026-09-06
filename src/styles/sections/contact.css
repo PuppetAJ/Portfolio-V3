@@ -10,8 +10,8 @@
 .contact-lede {
   margin: 0;
   max-width: 32rem;
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: var(--fs-lede);
+  line-height: 1.7;
   color: var(--ink-muted);
 }
 
@@ -43,7 +43,7 @@
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-meta);
   font-weight: 500;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
@@ -65,12 +65,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: var(--track-label);
-  text-transform: uppercase;
-  color: var(--ink);
+
+  font-size: var(--fs-small);
+  font-weight: 600;
+
+  color: var(--ink-muted);
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 0.1rem;
 }
@@ -82,6 +81,7 @@
 
 .contact-links a:hover {
   border-color: var(--ink);
+  color: var(--ink);
 }
 
 .glass-panel {
@@ -114,6 +114,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  font-size: var(--fs-mono);
 }
 
 .contact-avail {
@@ -133,6 +134,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  font-size: var(--fs-mono);
 }
 
 .contact-spec__box {
@@ -143,7 +145,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line-strong);
-  color: var(--accent-ink);
+  color: var(--ink-dim);
 }
 
 .contact-spec__icon {
@@ -166,4 +168,12 @@
     grid-template-columns: 1fr;
     gap: var(--space-1);
   }
+}
+
+.contact-avail .about-spec__row dd.is-ok {
+  color: var(--ok);
+}
+
+.contact-avail .about-spec__row:hover .contact-spec__box {
+  color: var(--accent-ink);
 }

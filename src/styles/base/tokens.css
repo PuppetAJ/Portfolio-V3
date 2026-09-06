@@ -5,9 +5,12 @@
   --bg-deep: #08080a;
   --bg-elev: #121215;
   --bg-card: #131318;
+  --ink-bright: #ffffff;
   --ink: #ededea;
   --ink-muted: #a0a0a8;
   --ink-dim: #80808a;
+  /* Separators inside a line of text should recede to the rule colour. */
+  --ink-sep: var(--line-strong);
   --accent: #8a7bff;
   --accent-ink: #b9afff;
   --ok: #4ade80;
@@ -46,6 +49,15 @@
   --track-tight: 0.04em;
   --track-label: 0.08em;
   --track-meta: 0.12em;
+  /* Type scale. Two mono sizes only, so meta text never drifts apart. */
+  --fs-h2: clamp(2.1rem, 4vw, 3rem);
+  --fs-h3: clamp(1.6rem, 2.6vw, 2.15rem);
+  --fs-lede: 1.125rem;
+  --fs-entry: 1.0625rem;
+  --fs-body: 0.9375rem;
+  --fs-small: 0.8125rem;
+  --fs-mono: 0.75rem;
+  --fs-meta: 0.6875rem;
   font-size: 16px;
   color-scheme: dark;
 }
@@ -55,12 +67,13 @@ html.light {
   --bg-deep: #f6f4f0;
   --bg-elev: #fffcf7;
   --bg-card: #ffffff;
+  --ink-bright: #0e0e12;
   --ink: #16161a;
   --ink-muted: #5c5c66;
-  --ink-dim: #7a7a84;
+  --ink-dim: #6d6d76;
   --accent: #6b5ce7;
   --accent-ink: #5a4bd4;
-  --ok: #2f9e5d;
+  --ok: #257c49;
   --line: #cbc9c1;
   --line-strong: #b6b4ac;
   --color-bg: #f8f7f4;
@@ -69,10 +82,10 @@ html.light {
   --color-bg-card: #ffffff;
   --color-ink: #16161a;
   --color-ink-muted: #5c5c66;
-  --color-ink-dim: #7a7a84;
+  --color-ink-dim: #6d6d76;
   --color-accent: #6b5ce7;
   --color-accent-ink: #5a4bd4;
-  --color-ok: #2f9e5d;
+  --color-ok: #257c49;
   --color-line: #cbc9c1;
   --color-line-strong: #b6b4ac;
   color-scheme: light;

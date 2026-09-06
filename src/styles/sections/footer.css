@@ -48,18 +48,18 @@
 
 .site-footer__name {
   margin: 0;
-  font-family: var(--display);
-  font-size: 1.15rem;
+  font-family: var(--sans);
+  font-size: var(--fs-entry);
   font-weight: 600;
-  letter-spacing: var(--track-display);
-  text-transform: uppercase;
+  letter-spacing: 0;
+
   color: var(--ink);
 }
 
 .site-footer__role {
   margin: var(--space-1) 0 0;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-meta);
   font-weight: 500;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
@@ -69,7 +69,7 @@
 .site-footer__bio {
   margin: var(--space-5) 0 0;
   max-width: 22rem;
-  font-size: 0.92rem;
+  font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--ink-muted);
 }
@@ -106,7 +106,7 @@
 .site-footer__kicker {
   margin: 0 0 var(--space-5);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-meta);
   font-weight: 500;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
@@ -123,9 +123,9 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-3);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: var(--track-tight);
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
@@ -147,7 +147,7 @@
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--line-strong);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-meta);
   font-weight: 500;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
@@ -160,7 +160,7 @@
   gap: var(--space-3);
   margin-top: var(--space-6);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-meta);
   font-weight: 500;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
@@ -199,8 +199,10 @@
   gap: var(--space-3);
   padding-block: var(--space-5) var(--space-8);
   border-top: 1px solid var(--line);
-  font-size: 0.78rem;
+  font-size: var(--fs-meta);
   color: var(--ink-dim);
+  font-family: var(--mono);
+  letter-spacing: var(--track-tight);
 }
 
 .site-footer__bar p {

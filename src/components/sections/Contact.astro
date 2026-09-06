@@ -30,7 +30,12 @@ const availability = [
     value: 'Full-Stack / Platform / DevOps Engineer',
     Icon: FiBriefcase,
   },
-  { label: 'Status', value: 'Open to opportunities', Icon: FiCheckCircle },
+  {
+    label: 'Status',
+    value: 'Open to opportunities',
+    Icon: FiCheckCircle,
+    tone: 'ok',
+  },
 ];
 ---
 
@@ -49,9 +54,9 @@ const availability = [
           italic="ships"
           delay={360}
         />
-        <p class="contact-lede" data-reveal>
-          I read everything. Email is the fastest way through — the resume is
-          here if you want the short version.
+        <p class="contact-lede t-lede" data-reveal>
+          I read everything. <strong>Email is the fastest way through</strong> — the
+          resume is here if you want the short version.
         </p>
 
         <div class="contact-email" data-reveal>
@@ -104,7 +109,7 @@ const availability = [
           <p class="about-history__label">Availability</p>
           <dl class="about-spec">
             {
-              availability.map(({ label, value, Icon }) => (
+              availability.map(({ label, value, Icon, tone }) => (
                 <div class="about-spec__row">
                   <dt>
                     <span class="contact-spec__box" aria-hidden="true">
@@ -112,7 +117,7 @@ const availability = [
                     </span>
                     {label}
                   </dt>
-                  <dd>{value}</dd>
+                  <dd class={tone === 'ok' ? 'is-ok' : undefined}>{value}</dd>
                 </div>
               ))
             }

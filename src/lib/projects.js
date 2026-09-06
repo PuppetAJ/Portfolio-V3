@@ -4,7 +4,7 @@ export const featuredProjects = [
     kicker: '01',
     title: 'Chunk’d',
     subtitle: '3D BUILD FORUM · MERN',
-    lede: 'A MERN community where people log in, build in a Three.js editor, and share worlds. Friends, comments, and saved chunks — the bootcamp capstone, refurbished as a packaged two-service app.',
+    lede: 'A MERN community where people log in, build in a <strong>Three.js editor</strong>, and share worlds. Friends, comments, and saved chunks — the bootcamp capstone, refurbished as a packaged two-service app.',
     metrics: [
       { value: '2', label: 'Services' },
       { value: 'JWT', label: 'Auth' },
@@ -27,7 +27,7 @@ export const featuredProjects = [
     kicker: '02',
     title: 'CC-Ecommerce',
     subtitle: 'FULL-STACK STORE · POSTGRES',
-    lede: 'A Codecademy full-stack shop with a real API: catalog, cart, orders, Google sign-in, and Stripe checkout. The second Kubernetes packet — a conventional three-tier path next to Chunk’d.',
+    lede: 'A Codecademy full-stack shop with a real API: catalog, cart, orders, Google sign-in, and <strong>Stripe checkout</strong>. The second Kubernetes packet — a conventional three-tier path next to Chunk’d.',
     metrics: [
       { value: 'Stripe', label: 'Checkout' },
       { value: 'SQL', label: 'Postgres' },

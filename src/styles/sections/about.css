@@ -84,7 +84,7 @@
 .about-identity__cap {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: var(--fs-meta);
   letter-spacing: var(--track-tight);
   color: var(--ink-dim);
 }
@@ -94,8 +94,8 @@
   margin: 0;
   max-width: 28rem;
   min-width: 0;
-  font-size: 1.02rem;
-  line-height: 1.65;
+  font-size: var(--fs-lede);
+  line-height: 1.7;
   color: var(--ink-muted);
 }
 
@@ -115,17 +115,18 @@
 
 .about-spec__row dt {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-mono);
   font-weight: 500;
-  letter-spacing: var(--track-label);
+  letter-spacing: var(--track-meta);
   text-transform: uppercase;
   color: var(--ink-dim);
 }
 
 .about-spec__row dd {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
   color: var(--ink);
+  font-weight: 600;
 }
 
 .about-history {
@@ -136,9 +137,9 @@
 .about-history__label {
   margin: 0 0 var(--space-6);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: var(--fs-mono);
   font-weight: 500;
-  letter-spacing: var(--track-label);
+  letter-spacing: var(--track-meta);
   text-transform: uppercase;
   color: var(--ink-dim);
 }
@@ -177,29 +178,38 @@
 }
 
 .about-role__title {
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-family: var(--sans);
+  font-size: var(--fs-entry);
   font-weight: 600;
-  letter-spacing: var(--track-display);
+  letter-spacing: 0;
   color: var(--ink);
+  line-height: 1.35;
 }
 
 .about-role__dates {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-meta);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-dim);
   white-space: nowrap;
 }
 
+.about-role:hover .about-role__title {
+  color: var(--accent-ink);
+}
+
+.about-role__title {
+  transition: color 0.2s ease;
+}
+
 .about-role__org {
   margin: 0.35rem 0 var(--space-4);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: var(--track-tight);
-  color: var(--accent-ink);
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  letter-spacing: 0;
+  color: var(--ink-muted);
 }
 
 .about-role__points {
@@ -211,8 +221,8 @@
 .about-role__points li {
   position: relative;
   padding-left: 1.05rem;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: var(--fs-body);
+  line-height: 1.65;
   color: var(--ink-muted);
 }
 
@@ -319,7 +329,7 @@
 
 .about-stack__item span {
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-meta);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -448,7 +458,7 @@
 
   .glass-panel.about-identity__spec .about-spec__row dt {
     gap: var(--space-3);
-    font-size: clamp(0.66rem, 0.35rem + 0.75vw, 0.82rem);
+    font-size: var(--fs-mono);
   }
 
   .glass-panel.about-identity__spec .about-spec__row dd {
@@ -456,7 +466,7 @@
     text-align: right;
     min-width: 0;
     overflow-wrap: break-word;
-    font-size: 0.95rem;
+    font-size: var(--fs-small);
   }
 
   .about-identity__spec .contact-spec__box {
@@ -474,10 +484,6 @@
   .work-head {
     flex-wrap: wrap;
     row-gap: var(--space-2);
-  }
-
-  .work-head .section-title {
-    font-size: clamp(1.7rem, 6.4vw, 2.35rem);
   }
 
   .contact-layout {
@@ -545,7 +551,7 @@
   .about-blurb {
     width: 100%;
     justify-self: stretch;
-    font-size: 0.95rem;
+    font-size: var(--fs-body);
   }
 
   .glass-panel.about-identity__spec .about-spec__row {
@@ -558,4 +564,13 @@
     min-width: 0;
     overflow-wrap: break-word;
   }
+}
+
+/* A foreground tier so the carousel is not one flat wall of logos. */
+.about-stack__item.is-core .about-stack__icon {
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+
+.about-stack__item.is-core span {
+  color: var(--ink-muted);
 }

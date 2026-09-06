@@ -140,16 +140,6 @@
 }
 
 :is(.site-nav--hero.is-compact, html.nav-compact .site-nav--hero)
-  .site-clock__full {
-  display: none;
-}
-
-:is(.site-nav--hero.is-compact, html.nav-compact .site-nav--hero)
-  .site-clock__short {
-  display: inline;
-}
-
-:is(.site-nav--hero.is-compact, html.nav-compact .site-nav--hero)
   .site-theme-toggle,
 :is(.site-nav--hero.is-compact, html.nav-compact .site-nav--hero)
   .site-nav__mark,

@@ -1,6 +1,6 @@
 export const THEME_STORAGE_KEY = 'theme';
-export const LIGHT_THEME_COLOR = '#dfdcd3';
-export const DARK_THEME_COLOR = '#0f0e0d';
+export const LIGHT_THEME_COLOR = '#fafbfc';
+export const DARK_THEME_COLOR = '#0c0d0f';
 
 export function isLightTheme() {
   return document.documentElement.classList.contains('light');

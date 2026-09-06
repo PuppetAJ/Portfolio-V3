@@ -3,12 +3,14 @@
 /* Body copy. Emphasis inside it steps up one tier rather than changing size. */
 .t-lede {
   font-size: var(--fs-lede);
+  font-weight: 500;
   line-height: 1.7;
   color: var(--ink-muted);
 }
 
 .t-body {
   font-size: var(--fs-body);
+  font-weight: 500;
   line-height: 1.65;
   color: var(--ink-muted);
 }
@@ -16,7 +18,7 @@
 .t-lede strong,
 .t-body strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Labels and metadata. Weight stays at 500 so 11px holds contrast. */
@@ -100,7 +102,7 @@ html.light .tag {
 .section-title {
   font-family: var(--display);
   font-size: var(--fs-h2);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: var(--track-display);
   line-height: 1.08;
   color: var(--ink-bright);
@@ -110,5 +112,5 @@ html.light .tag {
 .section-title em {
   font-family: var(--sans);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
 }

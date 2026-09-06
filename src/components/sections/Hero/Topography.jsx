@@ -5,19 +5,19 @@ import { subscribeTheme } from '@lib/theme.js';
 import Topography from '@components/vendor/topography.jsx';
 
 const DARK = {
-  lowColor: '#1c1a19',
-  midColor: '#8d8878',
-  highColor: '#ebe8e0',
+  lowColor: '#181a1e',
+  midColor: '#868a95',
+  highColor: '#e5e7eb',
   opacity: 0.12,
 };
 
 // Contours are premultiplied against the page, so light mode needs both a
 // darker palette and more alpha to read against paper.
 const LIGHT = {
-  lowColor: '#b3ae9d',
-  midColor: '#7c7768',
-  highColor: '#2a2620',
-  opacity: 0.22,
+  lowColor: '#c9ccd4',
+  midColor: '#767b88',
+  highColor: '#13151b',
+  opacity: 0.2,
 };
 
 export default function HeroTopography() {

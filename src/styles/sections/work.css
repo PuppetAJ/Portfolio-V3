@@ -148,7 +148,7 @@
   margin: 0 0 var(--space-4);
   font-family: var(--display);
   font-size: var(--fs-h3);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: var(--track-display);
   line-height: 1.1;
   color: var(--ink-bright);
@@ -160,6 +160,7 @@
   color: var(--ink-muted);
   font-size: var(--fs-lede);
   line-height: 1.7;
+  font-weight: 500;
 }
 
 .work-case__spec-slot {
@@ -250,6 +251,7 @@
   color: var(--ink-muted);
   font-size: var(--fs-body);
   line-height: 1.65;
+  font-weight: 500;
 }
 
 .work-case__points li::before {
@@ -643,7 +645,7 @@ html.light .work-case__preview-veil {
 .work-card__head h3 {
   font-family: var(--sans);
   font-size: var(--fs-entry);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
   color: var(--ink);
 }
@@ -682,6 +684,7 @@ html.light .work-case__preview-veil {
   color: var(--ink-muted);
   font-size: var(--fs-body);
   line-height: 1.65;
+  font-weight: 500;
 }
 
 .work-card__stack {

@@ -42,7 +42,7 @@
 .decrypted-text__char.is-italic {
   font-family: var(--sans);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 [data-reveal] {

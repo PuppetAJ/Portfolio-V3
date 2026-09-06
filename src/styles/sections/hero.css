@@ -259,6 +259,7 @@
   font-size: var(--fs-lede);
 
   line-height: 1.7;
+  font-weight: 500;
 }
 
 .site-hero__proof {

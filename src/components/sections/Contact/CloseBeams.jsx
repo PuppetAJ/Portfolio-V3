@@ -1,6 +1,6 @@
 'use client';
 
-import BackgroundBeams from './ui/background-beams.jsx';
+import BackgroundBeams from '@components/vendor/background-beams.jsx';
 
 export default function CloseBeams() {
   return (

@@ -10,7 +10,7 @@ import {
   ReactFlowProvider,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { subscribeTheme } from '../lib/theme.js';
+import { subscribeTheme } from '@lib/theme.js';
 
 function ArchNode({ data }) {
   return (

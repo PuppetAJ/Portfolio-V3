@@ -1,0 +1,80 @@
+/* Design tokens for both themes. */
+
+/* ── Design tokens ── */
+:root {
+  --bg: #0b0b0d;
+  --bg-deep: #08080a;
+  --bg-elev: #121215;
+  --bg-card: #131318;
+  --ink: #ededea;
+  --ink-muted: #a0a0a8;
+  --ink-dim: #80808a;
+  --accent: #8a7bff;
+  --accent-ink: #b9afff;
+  --ok: #4ade80;
+  --line: #1f1f24;
+  --line-strong: #2e2e35;
+  --radius: 14px;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: 'Outfit', 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-max: 72rem;
+  --page-gutter: clamp(1.35rem, 5.5vw, 6.25rem);
+  /* Nav sits closer to the top than the page gutter — gutters are for sides. */
+  --nav-top: clamp(0.85rem, 1.8vw, 1.35rem);
+  /* Hero corner brackets hug the viewport, not the content gutter. */
+  --frame-inset: clamp(1.15rem, 3.2vw, 3.25rem);
+  /* Undocked nav clears the corner brackets; docked nav sits flush with them. */
+  --nav-drop: clamp(0.3rem, 0.7vw, 0.45rem);
+  /* 4px spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  /* Tracking: tight on large display, slightly open on small caps */
+  --track-display: -0.02em;
+  --track-outline: -0.02em;
+  --track-title: -0.02em;
+  --track-tight: 0.04em;
+  --track-label: 0.08em;
+  --track-meta: 0.12em;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f8f7f4;
+  --bg-deep: #f6f4f0;
+  --bg-elev: #fffcf7;
+  --bg-card: #ffffff;
+  --ink: #16161a;
+  --ink-muted: #5c5c66;
+  --ink-dim: #7a7a84;
+  --accent: #6b5ce7;
+  --accent-ink: #5a4bd4;
+  --ok: #2f9e5d;
+  --line: #cbc9c1;
+  --line-strong: #b6b4ac;
+  --color-bg: #f8f7f4;
+  --color-bg-deep: #f6f4f0;
+  --color-bg-elev: #fffcf7;
+  --color-bg-card: #ffffff;
+  --color-ink: #16161a;
+  --color-ink-muted: #5c5c66;
+  --color-ink-dim: #7a7a84;
+  --color-accent: #6b5ce7;
+  --color-accent-ink: #5a4bd4;
+  --color-ok: #2f9e5d;
+  --color-line: #cbc9c1;
+  --color-line-strong: #b6b4ac;
+  color-scheme: light;
+}

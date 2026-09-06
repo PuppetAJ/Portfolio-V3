@@ -1,6 +1,6 @@
 'use client';
 
-import DecryptedText from './ui/decrypted-text.jsx';
+import DecryptedText from '@components/vendor/decrypted-text.jsx';
 
 /**
  * Decrypting heading used inside existing h1/h3 shells.

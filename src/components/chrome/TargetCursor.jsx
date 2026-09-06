@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useCallback, useMemo, useState } from 'react';
 import { gsap } from 'gsap';
-import '../styles/components/target-cursor.css';
+import '@styles/components/target-cursor.css';
 
 const getContainingBlock = (element) => {
   let node = element?.parentElement;
@@ -159,13 +159,11 @@ export default function TargetCursor({
       if (spinTl.current) {
         spinTl.current.kill();
       }
-      spinTl.current = gsap
-        .timeline({ repeat: -1 })
-        .to(cursor, {
-          rotation: '+=360',
-          duration: spinDuration,
-          ease: 'none',
-        });
+      spinTl.current = gsap.timeline({ repeat: -1 }).to(cursor, {
+        rotation: '+=360',
+        duration: spinDuration,
+        ease: 'none',
+      });
     };
 
     createSpinTimeline();

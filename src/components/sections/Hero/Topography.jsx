@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { subscribeTheme } from '../lib/theme.js';
-import Topography from './Topography.jsx';
+import { subscribeTheme } from '@lib/theme.js';
+import Topography from '@components/vendor/topography.jsx';
 
 const DARK = {
   lowColor: '#1a1a1e',

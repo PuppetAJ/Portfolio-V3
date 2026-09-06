@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { FiX } from 'react-icons/fi';
 import { createPortal } from 'react-dom';
-import { cn } from '../../lib/utils';
+import { cn } from '@lib/utils.js';
 
 const SheetContext = createContext(null);
 

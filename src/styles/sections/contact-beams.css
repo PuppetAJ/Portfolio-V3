@@ -1,0 +1,23 @@
+/* Beam backdrop behind the contact section. */
+
+#contact {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.contact-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contact-beams__track {
+  stroke: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+#contact > .site-container {
+  position: relative;
+  z-index: 1;
+}

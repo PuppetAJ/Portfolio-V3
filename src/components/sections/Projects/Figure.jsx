@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import ProjectDiagram from './ProjectDiagram.jsx';
+import ProjectDiagram from '@components/sections/Projects/Diagram.jsx';
 
 /**
  * Preview / figure switcher. Preview is the default so the still leads.

@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from '../lib/socials.jsx';
+import { SOCIAL_LINKS } from '@lib/socials.jsx';
 
 export default function HeroSocials({ className = '' } = {}) {
   return (

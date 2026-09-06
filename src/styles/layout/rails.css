@@ -1,0 +1,226 @@
+/* Scroll rail and social sidebar. */
+
+.scroll-rail {
+  position: fixed;
+  top: 50%;
+  right: var(--frame-inset);
+  z-index: 40;
+  transform: translateY(-50%);
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--space-3);
+  color: var(--ink-dim);
+}
+
+.social-sidebar {
+  position: fixed;
+  left: var(--frame-inset);
+  bottom: 0;
+  z-index: 40;
+  height: min(22rem, 45vh);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease-out);
+}
+
+.social-sidebar.is-ready:not(.is-hidden) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.social-sidebar.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.social-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.social-sidebar__btn {
+  display: inline-flex;
+  width: 2.15rem;
+  height: 2.15rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  color: var(--ink-dim);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.social-sidebar__btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-dim);
+}
+
+.social-sidebar__btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.social-sidebar__btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-dim);
+}
+
+.social-sidebar__track {
+  width: 1px;
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--space-1);
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.scroll-rail__list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: calc(12px + var(--space-3));
+}
+
+.scroll-rail__axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 12px;
+}
+
+.scroll-rail__chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: inherit;
+}
+
+.scroll-rail__chevron svg {
+  width: 12px;
+  height: 12px;
+}
+
+.scroll-rail__chevron:hover {
+  color: var(--accent-ink);
+}
+
+.scroll-rail__track {
+  position: relative;
+  width: 1px;
+  flex: 1;
+  min-height: 0;
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.scroll-rail__tick {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent-ink);
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  transition: top 0.45s var(--ease-out);
+}
+
+.scroll-rail__dot {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: 0.15rem 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: var(--track-label);
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.scroll-rail__name {
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  white-space: nowrap;
+  transition:
+    max-width 0.35s var(--ease-out),
+    opacity 0.2s;
+}
+
+.scroll-rail__dot:hover,
+.scroll-rail__dot.is-active {
+  color: var(--accent-ink);
+}
+
+.scroll-rail__dot:hover .scroll-rail__name,
+.scroll-rail__dot.is-active .scroll-rail__name {
+  max-width: 7.5rem;
+  opacity: 1;
+}
+
+@media (max-width: 800px) {
+  .site-nav__name {
+    font-size: 0.86rem;
+  }
+
+  :is(.site-nav--hero.is-compact, html.nav-compact .site-nav--hero)
+    .site-nav__name {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-height: 800px) {
+  .site-hero {
+    padding: var(--space-24) 0 var(--space-12);
+  }
+
+  .site-hero h1 {
+    font-size: clamp(2.7rem, 10vw, 7.4rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .site-hero__status {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-hero__status-rule {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-hero {
+    padding: var(--space-24) 0 var(--space-16);
+  }
+
+  .site-hero h1 {
+    font-size: clamp(2.55rem, 14.5vw, 4.6rem);
+  }
+
+  .site-hero__frame-label {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-hero__family {
+    font-size: 1.18em;
+  }
+}

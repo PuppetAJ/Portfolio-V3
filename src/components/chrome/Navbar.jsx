@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { FiMoon, FiSun } from 'react-icons/fi';
-import HeroClock from './HeroClock.jsx';
-import { SOCIAL_LINKS } from '../lib/socials.jsx';
-import { subscribeTheme, toggleTheme } from '../lib/theme.js';
-import { useActiveSection } from '../lib/useActiveSection.js';
-import { cn } from '../lib/utils.js';
+import HeroClock from '@components/sections/Hero/Clock.jsx';
+import { SOCIAL_LINKS } from '@lib/socials.jsx';
+import { subscribeTheme, toggleTheme } from '@lib/theme.js';
+import { useActiveSection } from '@lib/useActiveSection.js';
+import { cn } from '@lib/utils.js';
 import {
   Sheet,
   SheetClose,
@@ -14,7 +14,7 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from './ui/sheet.jsx';
+} from '@components/vendor/sheet.jsx';
 
 const sectionLinks = [
   { label: 'Home', href: '#landing', id: 'landing' },

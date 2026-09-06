@@ -1,6 +1,6 @@
 'use client';
 
-import DecryptedText from './ui/decrypted-text.jsx';
+import DecryptedText from '@components/vendor/decrypted-text.jsx';
 
 /**
  * Section h2 with React Bits decrypt-on-view.

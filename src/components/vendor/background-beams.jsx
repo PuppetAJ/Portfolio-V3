@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import { useEffect, useId, useState } from 'react';
-import { cn } from '../../lib/utils.js';
+import { cn } from '@lib/utils.js';
 
 // Ported from Aceternity UI Background Beams:
 // https://ui.aceternity.com/components/background-beams

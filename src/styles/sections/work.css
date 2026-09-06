@@ -279,7 +279,6 @@
   letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--accent-ink);
-  border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 

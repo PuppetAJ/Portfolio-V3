@@ -38,6 +38,9 @@ Thumbs.db
 # agent tooling
 .claude/
 
+# private working notes
+docs/
+
 # Never commit stray resume / CV documents
 *.pdf
 public/resources/PDF/

@@ -5,18 +5,18 @@ import { subscribeTheme } from '@lib/theme.js';
 import Topography from '@components/vendor/topography.jsx';
 
 const DARK = {
-  lowColor: '#1a1a1e',
-  midColor: '#7a7a82',
-  highColor: '#ececec',
+  lowColor: '#1d1b19',
+  midColor: '#847d75',
+  highColor: '#ece9e4',
   opacity: 0.1,
 };
 
 // Contours are premultiplied against the page, so light mode needs both a
 // darker palette and more alpha to read against paper.
 const LIGHT = {
-  lowColor: '#b4b2ac',
-  midColor: '#7c7a82',
-  highColor: '#26262b',
+  lowColor: '#b8b2a8',
+  midColor: '#7e766c',
+  highColor: '#2a2620',
   opacity: 0.2,
 };
 

@@ -4,18 +4,18 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Outfit', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
-  --color-bg: #0b0b0d;
-  --color-bg-deep: #08080a;
-  --color-bg-elev: #121215;
-  --color-bg-card: #131318;
-  --color-ink: #ededea;
-  --color-ink-muted: #a0a0a8;
-  --color-ink-dim: #80808a;
-  --color-accent: #8a7bff;
-  --color-accent-ink: #b9afff;
-  --color-ok: #4ade80;
-  --color-line: #1f1f24;
-  --color-line-strong: #2e2e35;
+  --color-bg: #0e0d0c;
+  --color-bg-deep: #090807;
+  --color-bg-elev: #171615;
+  --color-bg-card: #1a1817;
+  --color-ink: #ece9e4;
+  --color-ink-muted: #aca7a0;
+  --color-ink-dim: #8c867d;
+  --color-accent: #ab7bf9;
+  --color-accent-ink: #d0b2ff;
+  --color-ok: #50d394;
+  --color-line: #252320;
+  --color-line-strong: #383531;
   --shadow-input:
     0px 2px 3px -1px rgba(0, 0, 0, 0.1), 0px 1px 0px 0px rgba(25, 28, 33, 0.02),
     0px 0px 0px 1px rgba(25, 28, 33, 0.08);

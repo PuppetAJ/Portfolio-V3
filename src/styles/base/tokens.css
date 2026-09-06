@@ -1,21 +1,21 @@
 /* Design tokens for both themes. */
 
 :root {
-  --bg: #0b0b0d;
-  --bg-deep: #08080a;
-  --bg-elev: #121215;
-  --bg-card: #131318;
-  --ink-bright: #ffffff;
-  --ink: #ededea;
-  --ink-muted: #a0a0a8;
-  --ink-dim: #80808a;
+  --bg: #0e0d0c;
+  --bg-deep: #090807;
+  --bg-elev: #171615;
+  --bg-card: #1a1817;
+  --ink-bright: #fdfdfb;
+  --ink: #ece9e4;
+  --ink-muted: #aca7a0;
+  --ink-dim: #8c867d;
   /* Separators inside a line of text should recede to the rule colour. */
   --ink-sep: var(--line-strong);
-  --accent: #8a7bff;
-  --accent-ink: #b9afff;
-  --ok: #4ade80;
-  --line: #1f1f24;
-  --line-strong: #2e2e35;
+  --accent: #ab7bf9;
+  --accent-ink: #d0b2ff;
+  --ok: #50d394;
+  --line: #252320;
+  --line-strong: #383531;
   --radius: 14px;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --display: 'Outfit', 'Inter', sans-serif;
@@ -63,30 +63,30 @@
 }
 
 html.light {
-  --bg: #f8f7f4;
-  --bg-deep: #f6f4f0;
-  --bg-elev: #fffcf7;
+  --bg: #faf8f4;
+  --bg-deep: #f5f3ef;
+  --bg-elev: #fdfcf9;
   --bg-card: #ffffff;
-  --ink-bright: #0e0e12;
-  --ink: #16161a;
-  --ink-muted: #5c5c66;
-  --ink-dim: #6d6d76;
-  --accent: #6b5ce7;
-  --accent-ink: #5a4bd4;
-  --ok: #257c49;
-  --line: #cbc9c1;
-  --line-strong: #b6b4ac;
-  --color-bg: #f8f7f4;
-  --color-bg-deep: #f6f4f0;
-  --color-bg-elev: #fffcf7;
+  --ink-bright: #0f0d0a;
+  --ink: #1a1714;
+  --ink-muted: #665f57;
+  --ink-dim: #716a60;
+  --accent: #8047dc;
+  --accent-ink: #672ec2;
+  --ok: #1c6e46;
+  --line: #d0cbc3;
+  --line-strong: #bab5ab;
+  --color-bg: #faf8f4;
+  --color-bg-deep: #f5f3ef;
+  --color-bg-elev: #fdfcf9;
   --color-bg-card: #ffffff;
-  --color-ink: #16161a;
-  --color-ink-muted: #5c5c66;
-  --color-ink-dim: #6d6d76;
-  --color-accent: #6b5ce7;
-  --color-accent-ink: #5a4bd4;
-  --color-ok: #257c49;
-  --color-line: #cbc9c1;
-  --color-line-strong: #b6b4ac;
+  --color-ink: #1a1714;
+  --color-ink-muted: #665f57;
+  --color-ink-dim: #716a60;
+  --color-accent: #8047dc;
+  --color-accent-ink: #672ec2;
+  --color-ok: #1c6e46;
+  --color-line: #d0cbc3;
+  --color-line-strong: #bab5ab;
   color-scheme: light;
 }

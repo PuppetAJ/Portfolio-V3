@@ -65,8 +65,8 @@
 html.light {
   --bg: #dfdcd3;
   --bg-deep: #dfdcd3;
-  --bg-elev: #edebe3;
-  --bg-card: #f4f2eb;
+  --bg-elev: #dfdcd3;
+  --bg-card: #dfdcd3;
   --ink-bright: #15130f;
   --ink: #23201b;
   --ink-muted: #535046;
@@ -78,8 +78,8 @@ html.light {
   --line-strong: #9d9885;
   --color-bg: #dfdcd3;
   --color-bg-deep: #dfdcd3;
-  --color-bg-elev: #edebe3;
-  --color-bg-card: #f4f2eb;
+  --color-bg-elev: #dfdcd3;
+  --color-bg-card: #dfdcd3;
   --color-ink: #23201b;
   --color-ink-muted: #535046;
   --color-ink-dim: #5f5a4f;

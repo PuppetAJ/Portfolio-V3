@@ -234,3 +234,17 @@ html.page-wipe-done .page-wipe {
     transition-delay: 0.12s;
   }
 }
+
+/* The sheets peel in sequence, so they keep a ramp of their own now that the
+   light grounds are flat. */
+html.light .page-wipe__sheet--a {
+  background: #dfdcd3;
+}
+
+html.light .page-wipe__sheet--b {
+  background: #eae7de;
+}
+
+html.light .page-wipe__sheet--c {
+  background: #f4f2eb;
+}

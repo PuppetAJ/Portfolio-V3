@@ -15,10 +15,28 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
+
+# host and deploy caches
+.vercel
+.netlify
+.cache/
+.output/
 
 # macOS-specific files
 .DS_Store
+
+# editor and OS strays
+*.local
+*.swp
+Thumbs.db
+
+# jetbrains setting folder
+.idea/
+
+# agent tooling
+.claude/
 
 # Never commit stray resume / CV documents
 *.pdf
@@ -27,6 +45,3 @@ public/resources/PDF/
 # Served résumé on the contact section
 !public/resources/resume/
 !public/resources/resume/*.pdf
-
-# jetbrains setting folder
-.idea/

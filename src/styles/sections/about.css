@@ -579,3 +579,17 @@
 .about-stack__item.is-core span {
   color: var(--ink-muted);
 }
+
+.about-timeline__resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: var(--space-8);
+  margin-left: var(--space-6);
+  align-self: flex-start;
+}
+
+.about-timeline__resume svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}

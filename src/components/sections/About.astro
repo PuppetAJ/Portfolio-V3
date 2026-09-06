@@ -1,7 +1,13 @@
 ---
 import SectionLabel from '@components/common/SectionLabel.astro';
 import SectionTitle from '@components/common/SectionTitle.jsx';
-import { FiAward, FiClock, FiLayers, FiMapPin } from 'react-icons/fi';
+import {
+  FiArrowUpRight,
+  FiAward,
+  FiClock,
+  FiLayers,
+  FiMapPin,
+} from 'react-icons/fi';
 
 const spec = [
   { label: 'Based', value: 'Atlanta, GA', Icon: FiMapPin },
@@ -10,7 +16,18 @@ const spec = [
   { label: 'Certifications', value: 'CKAD', Icon: FiAward },
 ];
 
+const resumeHref = '/resources/resume/adrian-jimenez-resume.pdf';
+
 const roles = [
+  {
+    title: 'Certified Kubernetes Application Developer',
+    org: 'Linux Foundation · CKAD',
+    dates: '2026',
+    points: [
+      '<strong>Certified on designing, building, and deploying</strong> applications to Kubernetes clusters.',
+      'Covers configuration, observability, services and networking, and multi-container pod design.',
+    ],
+  },
   {
     title: 'Graphic Designer / Full-Stack Developer',
     org: 'Mergepoint Technologies · Suwanee, GA',
@@ -68,8 +85,8 @@ const roles = [
         <p class="about-identity__cap">Adrian Jimenez · Building since 2022</p>
 
         <p class="about-blurb t-lede" data-reveal>
-          Full-stack engineer with 2+ years shipping <strong>PERN/MERN</strong>
-          work and running it on <strong>Kubernetes</strong> — from brand and interface
+          Full-stack engineer with 2+ years shipping <strong>PERN/MERN</strong> work
+          and running it on <strong>Kubernetes</strong> — from brand and interface
           down to the servers they run on.
         </p>
 
@@ -114,6 +131,16 @@ const roles = [
             ))
           }
         </ol>
+
+        <a
+          class="about-timeline__resume t-link cursor-target"
+          href={resumeHref}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Full history in the resume
+          <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     </div>
   </div>

@@ -135,10 +135,10 @@ export default function BackgroundBeams({ className = '' }) {
                 key={`gradient-${index}`}
                 {...motionProps}
               >
-                <stop stopColor="#d0b2ff" stopOpacity="0" />
-                <stop stopColor="#d0b2ff" />
-                <stop offset="32.5%" stopColor="#ab7bf9" />
-                <stop offset="100%" stopColor="#ab7bf9" stopOpacity="0" />
+                <stop stopColor="#d0b4fd" stopOpacity="0" />
+                <stop stopColor="#d0b4fd" />
+                <stop offset="32.5%" stopColor="#b58cf8" />
+                <stop offset="100%" stopColor="#b58cf8" stopOpacity="0" />
               </Gradient>
             );
           })}

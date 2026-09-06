@@ -20,7 +20,7 @@ const ogImage =
     <meta name="description" content={description} />
     <meta name="author" content="Adrian Jimenez" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0e0d0c" />
+    <meta name="theme-color" content="#1a1916" />
 
     {canonical && <link rel="canonical" href={canonical.href} />}
     <meta property="og:type" content="website" />
@@ -62,7 +62,7 @@ const ogImage =
           if (light) {
             root.classList.add('light');
             var themeMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeMeta) themeMeta.setAttribute('content', '#faf8f4');
+            if (themeMeta) themeMeta.setAttribute('content', '#dfdcd3');
           }
         } catch (e) {}
         root.classList.add('nav-booting');

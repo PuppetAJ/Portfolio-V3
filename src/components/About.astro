@@ -1,0 +1,116 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import SectionTitle from './SectionTitle.jsx';
+import { FiAward, FiClock, FiLayers, FiMapPin } from 'react-icons/fi';
+
+const spec = [
+  { label: 'Based', value: 'Atlanta, GA', Icon: FiMapPin },
+  { label: 'Focus', value: 'PERN / MERN + Kubernetes', Icon: FiLayers },
+  { label: 'Experience', value: '2+ years', Icon: FiClock },
+  { label: 'Certifications', value: 'CKAD', Icon: FiAward },
+];
+
+const roles = [
+  {
+    title: 'Graphic Designer / Full-Stack Developer',
+    org: 'Mergepoint Technologies · Suwanee, GA',
+    dates: 'Feb 2023 — Oct 2025',
+    points: [
+      'Built and deployed the company site in Astro, then stood it up on Apache for public access.',
+      'Developed the brand system — logos, mockups, and style guidelines — and carried it into Figma for leadership review.',
+      'Handled freelance graphic design and front-end work as the business needed it.',
+    ],
+  },
+  {
+    title: 'Full-Stack Web Development',
+    org: 'UNC Charlotte Bootcamp · Charlotte, NC',
+    dates: '2022',
+    points: [
+      'Completed the full-stack certification covering HTML, CSS, JavaScript, React, Node, Express, and MongoDB.',
+      'Shipped collaborative projects end-to-end, including a Three.js-based forum for the capstone.',
+    ],
+  },
+  {
+    title: 'Graphic Design Intern',
+    org: 'BrightFeats · Altamonte Springs, FL',
+    dates: 'Jan 2021 — Jul 2021',
+    points: [
+      'Designed rack cards, flyers, social graphics, and website visuals from client specs.',
+      'Produced weekly assets in Photoshop, Illustrator, Premiere Pro, and Canva while keeping the brand consistent across formats.',
+    ],
+  },
+];
+---
+
+<section class='site-section site-section--deep' id='about'>
+  <div class='site-container'>
+    <div data-reveal-group>
+      <SectionLabel index='// 02' label='About' />
+      <SectionTitle client:visible text="Engineering with curiosity." italic="curiosity" />
+    </div>
+
+    <div class='about-layout'>
+      <div class='about-identity' data-reveal-group>
+        <div class='about-identity__photo-slot' data-reveal='block'>
+          <img
+            class='about-identity__img cursor-target'
+            src='/resources/images/profile.png'
+            alt='Adrian Jimenez'
+            width='640'
+            height='800'
+            decoding='async'
+          />
+        </div>
+        <p class='about-identity__cap'>Adrian Jimenez · Building since 2022</p>
+
+        <p class='about-blurb' data-reveal>
+          Full-stack engineer with 2+ years shipping PERN/MERN work and running
+          it on Kubernetes — from brand and interface down to the servers they
+          run on.
+        </p>
+
+        <div class='about-identity__spec-slot' data-reveal='block'>
+          <div class='glass-panel about-identity__spec'>
+            <dl class='about-spec'>
+              {
+                spec.map(({ label, value, Icon }) => (
+                  <div class='about-spec__row' data-reveal>
+                    <dt>
+                      <span class='contact-spec__box' aria-hidden='true'>
+                        <Icon className='contact-spec__icon' />
+                      </span>
+                      {label}
+                    </dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class='about-history' data-reveal-group>
+        <p class='about-history__label' data-reveal>Experience / Education</p>
+        <ol class='about-timeline'>
+          {
+            roles.map((role) => (
+              <li class='about-role' data-reveal>
+                <div class='about-role__head'>
+                  <h3 class='about-role__title'>{role.title}</h3>
+                  <p class='about-role__dates'>{role.dates}</p>
+                </div>
+                <p class='about-role__org'>{role.org}</p>
+                <ul class='about-role__points'>
+                  {role.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import '../styles/foundation.css';
 
 const { title } = Astro.props;
 ---
@@ -18,11 +18,124 @@ const { title } = Astro.props;
     />
     <meta name='author' content='Adrian Jimenez' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <link rel='icon' type='image/x-icon' href='/resources/favicon/favicon.ico' />
+    <meta name='theme-color' content='#0b0b0d' />
+    <link rel='icon' href='/resources/favicon/favicon.svg' type='image/svg+xml' />
+    <link rel='icon' href='/resources/favicon/favicon.ico' sizes='any' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap'
+      rel='stylesheet'
+    />
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var stored = localStorage.getItem('theme');
+          var light =
+            stored === 'light' ||
+            (stored !== 'dark' &&
+              window.matchMedia('(prefers-color-scheme: light)').matches);
+          if (light) {
+            root.classList.add('light');
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute('content', '#f8f7f4');
+          }
+        } catch (e) {}
+        root.classList.add('nav-booting');
+        root.classList.add('page-wiping');
+
+        var sync = function () {
+          root.classList.toggle(
+            'nav-compact',
+            window.scrollY > 48 || window.innerWidth < 800
+          );
+        };
+        sync();
+        window.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        window.addEventListener('pageshow', sync);
+
+        var navDone = false;
+        var finishNav = function () {
+          if (navDone) return;
+          navDone = true;
+          sync();
+          root.classList.remove('nav-booting');
+        };
+
+        var wiped = false;
+        var pctEl = null;
+        var pctRaf = 0;
+        var setPct = function (n) {
+          if (!pctEl) return;
+          pctEl.textContent = n + '%';
+        };
+        var tickPct = function () {
+          if (wiped) return;
+          var t = Math.min(1, (performance.now() - origin) / 1320);
+          var eased = 1 - Math.pow(1 - t, 2.35);
+          setPct(Math.max(1, Math.min(99, Math.round(1 + eased * 98))));
+          pctRaf = requestAnimationFrame(tickPct);
+        };
+        var startWipe = function () {
+          if (wiped) return;
+          wiped = true;
+          cancelAnimationFrame(pctRaf);
+          setPct(100);
+          finishNav();
+          root.classList.add('page-ready');
+          root.classList.remove('page-wiping');
+        };
+
+        window.addEventListener('pageshow', function (event) {
+          if (!event.persisted) return;
+          wiped = true;
+          finishNav();
+          root.classList.remove('page-wiping');
+          root.classList.add('page-ready');
+          root.classList.add('page-wipe-done');
+        });
+
+        var origin = performance.now();
+        var MIN = 640;
+        var tryStart = function () {
+          if (performance.now() - origin >= MIN) startWipe();
+        };
+
+        window.addEventListener('load', tryStart);
+        window.addEventListener('topo:ready', tryStart);
+        setTimeout(tryStart, MIN);
+        setTimeout(startWipe, 1500);
+
+        document.addEventListener('DOMContentLoaded', function () {
+          pctEl = document.querySelector('.page-wipe__pct');
+          setPct(1);
+          tickPct();
+          var last = document.querySelector('.page-wipe__sheet--c');
+          if (!last) return;
+          last.addEventListener('transitionend', function (event) {
+            if (event.target !== last) return;
+            if (event.propertyName !== 'transform' && event.propertyName !== 'opacity') return;
+            root.classList.add('page-wipe-done');
+          });
+        });
+      })();
+    </script>
   </head>
   <body>
+    <div class='page-wipe' aria-hidden='true'>
+      <span class='page-wipe__sheet page-wipe__sheet--a'>
+        <span class='page-wipe__shimmer'>
+          <span class='page-wipe__pct'>1%</span>
+          <span class='page-wipe__shimmer-bar'></span>
+        </span>
+      </span>
+      <span class='page-wipe__sheet page-wipe__sheet--b'></span>
+      <span class='page-wipe__sheet page-wipe__sheet--c'></span>
+    </div>
     <slot />
   </body>
 </html>

@@ -1,250 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TargetCursor from '../components/TargetCursor.jsx';
+import Navbar from '../components/Navbar.jsx';
+import Hero from '../components/Hero.astro';
 import SocialSidebar from '../components/SocialSidebar.jsx';
-import Navbar from '../components/Navbar/Navbar.jsx';
+import ScrollRail from '../components/ScrollRail.jsx';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout title='Adrian Jimenez | Full-Stack Web Developer'>
-  <header class='head' id='landing'>
-    <Navbar client:load />
-    <div class='head-wrapper'>
-      <section class='container hero px-4'>
-        <canvas id='canvas'></canvas>
-        <div class='hero-content mulish-reg'>
-          <h4 class='px-2 text-sm sm:text-base'>
-            Hi, I'm Adrian Jimenez. A passionate Software Engineer driven by the
-            unconventional.
-          </h4>
-          <div class='typing'>
-            <h1 class='text-3xl sm:text-4xl md:text-5xl lg:text-[4rem]'>
-              Full-Stack Web <span>Developer</span>
-            </h1>
-            <span class='rounded'></span>
-          </div>
-          <div class='mt-4 flex flex-wrap items-center justify-center gap-3'>
-            <a href='#about'>
-              <button class='resume-btn mulish-reg' type='button'>About Me</button>
-            </a>
-            <a href='#contact'>
-              <button class='contact-btn mulish-reg' type='button'>Contact Me</button>
-            </a>
-          </div>
-        </div>
-        <div class='focus'></div>
-      </section>
-    </div>
-  </header>
+  <TargetCursor client:only='react' hoverDuration={0.35} />
+  <Navbar client:load />
+  <Hero />
 
-  <main class='content-body'>
+  <main class='site-main content-body'>
     <SocialSidebar client:load />
-
-    <section class='fade-in' id='about'>
-      <div class='main-content container mulish-reg'>
-        <h2 class='main-heading'>
-          <span class='main-heading__text'>
-            <span class='number fira-code-reg'>// 01. </span>About Me
-          </span>
-        </h2>
-        <div
-          class='about-content flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-center lg:gap-14'
-        >
-          <div class='about-head w-full max-w-none lg:max-w-[26rem]'>
-            <h3>Adrian Jimenez</h3>
-            <h4>Junior Full-Stack Engineer</h4>
-            <p>
-              I push the limits of the technologies I use to create novel,
-              innovative, and engaging digital experiences.
-            </p>
-          </div>
-          <div class='about-paragraph w-full max-w-none lg:max-w-[45rem]'>
-            <p>
-              I'm a Full-Stack Web Developer with a passion for creating
-              innovative and engaging digital experiences. I recently graduated
-              from the University of North Carolina, Charlotte's Web Developer
-              bootcamp, and have since been applying my skills to create
-              projects that interest me.<br /><br />
-              I'm a self-starter and quick learner with a strong desire to learn
-              and grow in the tech industry. I'm currently proficient in HTML,
-              CSS, JavaScript, React, Node.js, Express, and MongoDB. I'm also
-              familiar with Python, and Java.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class='fade-in' id='skills'>
-      <div class='main-content container mulish-reg'>
-        <h2 class='main-heading'>
-          <span class='main-heading__text'>
-            <span class='number fira-code-reg'>// 02. </span>Skills
-          </span>
-        </h2>
-        <div
-          class='skills-wrapper flex flex-col items-center gap-8 xl:flex-row xl:items-stretch xl:justify-between'
-        >
-          <div class='shadow-effect w-full max-w-md xl:max-w-[23rem]'>
-            <div class='skill'>
-              <div class='skill-container'>
-                <div class='skill-head'>
-                  <img
-                    id='stack'
-                    class='skill-icon'
-                    src='/resources/icons/layers.svg'
-                    alt='Full-Stack'
-                  />
-                  <h3 class='skill-heading'>Full-Stack <br />Development</h3>
-                </div>
-                <div class='skill-body'>
-                  <p class='tag'>
-                    <span class='tag-color'>&lt;</span>
-                    <span class='code'>h2</span>
-                    <span class='tag-color'>&gt;</span>
-                  </p>
-                  <p>
-                    Experienced in frontend and backend development using React,
-                    Node. JS, Express, SQL, and MongoDB.
-                  </p>
-                  <p class='tag'>
-                    <span class='tag-color'>&lt;/</span>
-                    <span class='code'>h2</span>
-                    <span class='tag-color'>&gt;</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class='shadow-effect w-full max-w-md xl:max-w-[23rem]'>
-            <div class='skill'>
-              <div class='skill-container'>
-                <div class='skill-head'>
-                  <img
-                    id='figma'
-                    class='skill-icon'
-                    src='/resources/icons/figma-logo.svg'
-                    alt='Figma'
-                  />
-                  <h3 class='skill-heading'>Graphic <br />Design, Figma</h3>
-                </div>
-                <div class='skill-body'>
-                  <p class='tag'>
-                    <span class='tag-color'>&lt;</span>
-                    <span class='code'>h2</span>
-                    <span class='tag-color'>&gt;</span>
-                  </p>
-                  <p>
-                    Proficient in graphic design and prototyping using Figma, and
-                    Adobe Suite.
-                  </p>
-                  <p class='tag'>
-                    <span class='tag-color'>&lt;/</span>
-                    <span class='code'>h2</span>
-                    <span class='tag-color'>&gt;</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class='shadow-effect w-full max-w-md xl:max-w-[23rem]'>
-            <div class='skill'>
-              <div class='skill-container'>
-                <div class='skill-head'>
-                  <img
-                    id='desktop'
-                    class='skill-icon'
-                    src='/resources/icons/desktop.svg'
-                    alt='Desktop'
-                  />
-                  <h3 class='skill-heading'>Software <br />Engineering</h3>
-                </div>
-                <div class='skill-body'>
-                  <p class='tag'>
-                    <span class='tag-color'>&lt;</span>
-                    <span class='code'>h2</span>
-                    <span class='tag-color'>&gt;</span>
-                  </p>
-                  <p>
-                    Experienced in functional programming as well as OOP.
-                    Knowledgeable in JS, TS, Python.
-                  </p>
-                  <p class='tag'>
-                    <span class='tag-color'>&lt;/</span>
-                    <span class='code'>h2</span>
-                    <span class='tag-color'>&gt;</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class='fade-in-proj' id='projects'>
-      <div class='main-content container mulish-reg'>
-        <h2 class='main-heading'>
-          <span class='main-heading__text'>
-            <span class='number fira-code-reg'>// 03. </span>Projects
-          </span>
-        </h2>
-        <div
-          class='projects-container grid w-full grid-cols-1 gap-4 md:grid-cols-2'
-        >
-        </div>
-      </div>
-    </section>
-
-    <section class='fade-in' id='contact'>
-      <div class='main-content container mulish-reg'>
-        <h2 class='main-heading'>
-          <span class='main-heading__text'>
-            <span class='number fira-code-reg'>// 04. </span>Contact Me
-          </span>
-        </h2>
-        <form class='contact-form w-full max-w-[50rem]'>
-          <div class='form-control'>
-            <label for='name'>Full name <span class='requirement'>*</span></label>
-            <input
-              class='form-input'
-              type='text'
-              id='name'
-              name='name'
-              placeholder='name'
-            />
-          </div>
-          <div class='form-control'>
-            <label for='email'
-              >Email address <span class='requirement'>*</span></label
-            >
-            <input
-              class='form-input'
-              type='email'
-              id='email'
-              name='email'
-              placeholder='email'
-            />
-          </div>
-          <div class='form-control'>
-            <label for='message'
-              >Message <span class='requirement'>*</span></label
-            >
-            <textarea
-              class='mulish-reg form-input'
-              id='message'
-              name='message'
-              placeholder='message'></textarea>
-          </div>
-          <button class='form-button' type='submit'>Submit</button>
-        </form>
-      </div>
-    </section>
-
-    <footer>
-      <div class='mulish-reg footer-wrapper'>
-        <p>© {new Date().getFullYear()} Adrian Jimenez</p>
-      </div>
-    </footer>
+    <ScrollRail client:load />
+    <About />
+    <Projects />
+    <Contact />
+    <Footer />
   </main>
 
-  <script src='../scripts/portfolio.js'></script>
+  <script src='../scripts/reveal.js'></script>
 </Layout>

@@ -20,9 +20,13 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# Never commit resume / CV documents
+# Never commit stray resume / CV documents
 *.pdf
 public/resources/PDF/
+
+# Served résumé on the contact section
+!public/resources/resume/
+!public/resources/resume/*.pdf
 
 # jetbrains setting folder
 .idea/

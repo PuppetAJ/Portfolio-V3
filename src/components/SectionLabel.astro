@@ -1,0 +1,9 @@
+---
+const { index, label } = Astro.props;
+---
+
+<p class='section-label' data-reveal>
+  <span class='idx'>{index}</span>
+  {label}
+  <span class='rule' aria-hidden='true'></span>
+</p>

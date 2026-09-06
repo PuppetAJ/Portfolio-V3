@@ -1,0 +1,143 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import SectionTitle from './SectionTitle.jsx';
+import CloseBeams from './CloseBeams.jsx';
+import { FiBriefcase, FiCheckCircle, FiClock, FiMapPin } from 'react-icons/fi';
+
+const email = 'adrianj.web@gmail.com';
+const resumeHref = '/resources/resume/adrian-jimenez-resume.pdf';
+
+const channels = [
+  {
+    href: 'https://github.com/PuppetAJ',
+    label: 'GitHub',
+  },
+  {
+    href: 'https://www.linkedin.com/in/adrian-jimenez-1a1b3b1b3/',
+    label: 'LinkedIn',
+  },
+  {
+    href: resumeHref,
+    label: 'Resume',
+  },
+];
+
+const availability = [
+  { label: 'Based', value: 'Atlanta, GA', Icon: FiMapPin },
+  { label: 'Reply', value: '1–3 business days', Icon: FiClock },
+  {
+    label: 'Seeking',
+    value: 'Full-Stack / Platform / DevOps Engineer',
+    Icon: FiBriefcase,
+  },
+  { label: 'Status', value: 'Open to opportunities', Icon: FiCheckCircle },
+];
+---
+
+<section class='site-section site-section--deep' id='contact'>
+  <CloseBeams client:load />
+  <div class='site-container'>
+    <div data-reveal-group>
+      <SectionLabel index='// 04' label='Contact' />
+    </div>
+
+    <div class='contact-layout'>
+      <div class='contact-close' data-reveal-group>
+        <SectionTitle client:visible text="Let's build something that ships." italic="ships" delay={360} />
+        <p class='contact-lede' data-reveal>
+          I read everything. Email is the fastest way through — the resume is
+          here if you want the short version.
+        </p>
+
+        <div class='contact-email' data-reveal>
+          <a class='contact-email__addr cursor-target' href={`mailto:${email}`}
+            >{email}</a
+          >
+          <button
+            type='button'
+            class='contact-email__copy cursor-target'
+            data-copy-email={email}
+            aria-live='polite'
+          >
+            Copy
+          </button>
+        </div>
+
+        <ul class='contact-links'>
+          {
+            channels.map(({ href, label }) => (
+              <li data-reveal>
+                <a
+                  class='cursor-target'
+                  href={href}
+                  target='_blank'
+                  rel='noreferrer'
+                >
+                  {label}
+                  <svg
+                    xmlns='http://www.w3.org/2000/svg'
+                    viewBox='0 0 24 24'
+                    fill='none'
+                    stroke='currentColor'
+                    stroke-width='1.75'
+                    stroke-linecap='round'
+                    stroke-linejoin='round'
+                    aria-hidden='true'
+                  >
+                    <path d='M7 17 17 7'></path>
+                    <path d='M7 7h10v10'></path>
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class='contact-avail glass-panel' data-reveal-group>
+        <div data-reveal='block'>
+          <p class='about-history__label'>Availability</p>
+          <dl class='about-spec'>
+            {
+              availability.map(({ label, value, Icon }) => (
+                <div class='about-spec__row'>
+                <dt>
+                  <span class='contact-spec__box' aria-hidden='true'>
+                    <Icon className='contact-spec__icon' />
+                  </span>
+                  {label}
+                </dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll('[data-copy-email]');
+
+  buttons.forEach((button) => {
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copyEmail;
+      if (!value) return;
+
+      try {
+        await navigator.clipboard.writeText(value);
+        const previous = button.textContent;
+        button.textContent = 'Copied';
+        window.setTimeout(() => {
+          button.textContent = previous;
+        }, 1600);
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+    });
+  });
+</script>

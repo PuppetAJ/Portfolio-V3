@@ -64,7 +64,7 @@
 
 html.light {
   --bg: #dfdcd3;
-  --bg-deep: #dfdbcf;
+  --bg-deep: #dfdcd3;
   --bg-elev: #edebe3;
   --bg-card: #f4f2eb;
   --ink-bright: #15130f;
@@ -77,7 +77,7 @@ html.light {
   --line: #b7b3a4;
   --line-strong: #9d9885;
   --color-bg: #dfdcd3;
-  --color-bg-deep: #dfdbcf;
+  --color-bg-deep: #dfdcd3;
   --color-bg-elev: #edebe3;
   --color-bg-card: #f4f2eb;
   --color-ink: #23201b;

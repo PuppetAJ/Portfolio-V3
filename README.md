@@ -1,54 +1,68 @@
-# Astro Starter Kit: Basics
+# Portfolio
+
+The personal site of Adrian Jimenez, a full-stack developer in Atlanta, GA.
+Built with Astro, React islands and Tailwind, with a hand-written design
+system on top.
+
+## Running it
 
 ```sh
-npm create astro@latest -- --template basics
+pnpm install
+pnpm dev          # local server on http://localhost:4321
+pnpm build        # static output in dist/
+pnpm preview      # serve the build
+pnpm lint         # eslint
+pnpm format       # prettier --write .
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## How the source is laid out
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+├── components/
+│   ├── sections/     one file per page section, with a folder for its own pieces
+│   ├── chrome/       navbar, scroll rail, social sidebar, cursor
+│   ├── common/       shared across sections
+│   └── vendor/       ported third-party effects, not hand-edited
+├── layouts/          the page shell and every meta tag
+├── lib/              project data, socials, theme, scroll spy
+├── scripts/          the scroll reveal that runs outside React
+└── styles/
+    ├── base/         tokens, reset, type scale, motion
+    ├── layout/       shell, nav, rails, page transition
+    └── sections/     one stylesheet per section
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Imports use path aliases rather than relative paths. `@components`, `@layouts`,
+`@lib`, `@styles` and `@scripts` are declared in `jsconfig.json`, which Astro
+reads directly.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Anything under `components/vendor/` is ported from React Bits or Aceternity UI.
+Each file names its upstream at the top. Prefer wrapping those over editing
+them, the way `sections/Hero/Topography.jsx` wraps the raw canvas.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Design system
 
-## 🧞 Commands
+Colour and type live in `styles/base/tokens.css`, and the shared text roles in
+`styles/base/typography.css`. Two rules keep the page readable:
 
-All commands are run from the root of the project, from a terminal:
+- **Four ink tiers.** `--ink-bright` for section and case titles, `--ink` for
+  entry titles, values and emphasis, `--ink-muted` for body copy and resting
+  links, `--ink-dim` for labels, dates and metadata. Every tier clears 4.5:1
+  against the page in both themes.
+- **One scale.** Sizes come from the `--fs-*` tokens, and only two of them are
+  monospace. Adding a new one-off size is how the hierarchy erodes.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Accent only appears at rest on index numerals, case kickers, the contact email
+and stack pills. Everywhere else it is a hover state.
 
-## 👀 Want to learn more?
+## Conventions
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Asset directories under `public/resources/` are lowercase. macOS will not
+  catch a capitalized path, but a Linux host will 404 on it.
+- Set `site` in `astro.config.mjs` before deploying. The canonical, Open Graph
+  and Twitter image tags render only once it has a value.
+
+## Notes
+
+`docs/` holds the working notes behind the current design and structure.

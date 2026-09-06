@@ -5,7 +5,7 @@ import { subscribeTheme } from '@lib/theme.js';
 import Topography from '@components/vendor/topography.jsx';
 
 const DARK = {
-  lowColor: '#232120',
+  lowColor: '#1c1a19',
   midColor: '#8d8878',
   highColor: '#ebe8e0',
   opacity: 0.12,

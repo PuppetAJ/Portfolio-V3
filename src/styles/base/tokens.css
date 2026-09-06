@@ -1,10 +1,10 @@
 /* Design tokens for both themes. */
 
 :root {
-  --bg: #141311;
-  --bg-deep: #100f0d;
-  --bg-elev: #1b1a17;
-  --bg-card: #1e1d1a;
+  --bg: #0f0e0d;
+  --bg-deep: #0c0b0a;
+  --bg-elev: #141311;
+  --bg-card: #161513;
   --ink-bright: #faf9f5;
   --ink: #ebe8e0;
   --ink-muted: #b9b4a7;
@@ -64,7 +64,7 @@
 
 html.light {
   --bg: #dfdcd3;
-  --bg-deep: #e0dbca;
+  --bg-deep: #dfdbcf;
   --bg-elev: #edebe3;
   --bg-card: #f4f2eb;
   --ink-bright: #15130f;
@@ -77,7 +77,7 @@ html.light {
   --line: #b7b3a4;
   --line-strong: #9d9885;
   --color-bg: #dfdcd3;
-  --color-bg-deep: #e0dbca;
+  --color-bg-deep: #dfdbcf;
   --color-bg-elev: #edebe3;
   --color-bg-card: #f4f2eb;
   --color-ink: #23201b;

@@ -1,6 +1,5 @@
 /* Element resets, kept in @layer base so Tailwind utilities still win. */
 
-/* Resets in @layer base so Tailwind utilities still work */
 @layer base {
   *,
   *::before,

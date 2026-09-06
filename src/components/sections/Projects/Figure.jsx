@@ -3,17 +3,7 @@
 import { useId, useState } from 'react';
 import ProjectDiagram from '@components/sections/Projects/Diagram.jsx';
 
-/**
- * Preview / figure switcher. Preview is the default so the still leads.
- * @param {{
- *   diagram: string,
- *   title?: string,
- *   cover?: string | null,
- *   coverAlt?: string,
- *   mark?: string,
- *   kicker?: string,
- * }} props
- */
+/** Preview / figure switcher. Preview is the default so the still leads. */
 export default function ProjectFigure({
   diagram,
   title = '',

@@ -1,6 +1,5 @@
 /* Page container, stacking contexts and the screen-reader helper. */
 
-/* ── Shell primitives ── */
 .site-container {
   width: 100%;
   max-width: var(--page-max);

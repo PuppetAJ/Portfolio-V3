@@ -26,7 +26,6 @@ const sectionLinks = [
 /**
  * Docked = in-hero, no extra frame.
  * Undocked = bordered floating bar (scroll, or hamburger / <800px).
- * @param {{ className?: string }} [props]
  */
 export default function Navbar(props) {
   const { className = '' } = props ?? {};

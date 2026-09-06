@@ -3,9 +3,6 @@
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { SECTIONS, useActiveSection } from '@lib/useActiveSection.js';
 
-/**
- * Side rail with a track, traveling tick, and expanding names.
- */
 export default function ScrollRail() {
   const activeId = useActiveSection();
   const activeIndex = Math.max(

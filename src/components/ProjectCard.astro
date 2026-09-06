@@ -9,59 +9,59 @@ const { title, description, stack, image, alt, mark, kicker, github, live } =
 const href = live || github;
 ---
 
-<article class='work-card' data-reveal='block'>
-  <div class='work-card__visual'>
+<article class="work-card" data-reveal="block">
+  <div class="work-card__visual">
     {
       image ? (
         <img src={image} alt={alt} />
       ) : (
-        <div class='work-card__mark' aria-hidden='true'>
-          <span class='work-card__mark-kicker'>{kicker}</span>
-          <span class='work-card__mark-title'>{mark}</span>
+        <div class="work-card__mark" aria-hidden="true">
+          <span class="work-card__mark-kicker">{kicker}</span>
+          <span class="work-card__mark-title">{mark}</span>
         </div>
       )
     }
-    <div class='work-card__actions'>
+    <div class="work-card__actions">
       <a
-        class='work-card__action cursor-target'
+        class="work-card__action cursor-target"
         href={github}
-        target='_blank'
-        rel='noreferrer'
+        target="_blank"
+        rel="noreferrer"
         aria-label={`${title} on GitHub`}
       >
-        <FiGithub aria-hidden='true' />
+        <FiGithub aria-hidden="true" />
       </a>
       {
         live ? (
           <a
-            class='work-card__action cursor-target'
+            class="work-card__action cursor-target"
             href={live}
-            target='_blank'
-            rel='noreferrer'
+            target="_blank"
+            rel="noreferrer"
             aria-label={`Open ${title}`}
           >
-            <FiArrowUpRight aria-hidden='true' />
+            <FiArrowUpRight aria-hidden="true" />
           </a>
         ) : null
       }
     </div>
   </div>
 
-  <div class='work-card__body'>
-    <div class='work-card__head'>
+  <div class="work-card__body">
+    <div class="work-card__head">
       <h3>{title}</h3>
       <a
-        class='work-card__jump cursor-target'
+        class="work-card__jump cursor-target"
         href={href}
-        target='_blank'
-        rel='noreferrer'
+        target="_blank"
+        rel="noreferrer"
         aria-label={live ? `Open ${title}` : `${title} on GitHub`}
       >
-        <FiArrowUpRight aria-hidden='true' />
+        <FiArrowUpRight aria-hidden="true" />
       </a>
     </div>
     <p>{description}</p>
-    <ul class='work-card__stack'>
+    <ul class="work-card__stack">
       {stack.map((item) => <li>{item}</li>)}
     </ul>
   </div>

@@ -59,14 +59,16 @@ function StackRow({ items, reverse = false }) {
   const slides = [...items, ...items];
 
   return (
-    <div className={reverse ? 'about-stack__row is-reverse' : 'about-stack__row'}>
-      <div className='about-stack__track'>
+    <div
+      className={reverse ? 'about-stack__row is-reverse' : 'about-stack__row'}
+    >
+      <div className="about-stack__track">
         {slides.map(({ name, Icon }, index) => (
           <div
             key={`${name}-${index}`}
-            className='about-stack__item cursor-target'
+            className="about-stack__item cursor-target"
           >
-            <Icon className='about-stack__icon' aria-hidden='true' />
+            <Icon className="about-stack__icon" aria-hidden="true" />
             <span>{name}</span>
           </div>
         ))}
@@ -77,7 +79,7 @@ function StackRow({ items, reverse = false }) {
 
 export default function SkillsCarousel() {
   return (
-    <div className='about-stack__carousel'>
+    <div className="about-stack__carousel">
       <StackRow items={ROW_A} />
       <StackRow items={ROW_B} reverse />
     </div>

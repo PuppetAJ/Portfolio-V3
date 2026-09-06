@@ -65,10 +65,12 @@ export default function DecryptedText({
         .map((char, i) => {
           if (char === ' ') return ' ';
           if (currentRevealed.has(i)) return originalText[i];
-          return availableChars[Math.floor(Math.random() * availableChars.length)];
+          return availableChars[
+            Math.floor(Math.random() * availableChars.length)
+          ];
         })
         .join(''),
-    [availableChars],
+    [availableChars]
   );
 
   const triggerDecrypt = useCallback(() => {
@@ -90,7 +92,11 @@ export default function DecryptedText({
         const offset = Math.floor(revealedSet.size / 2);
         const nextIndex =
           revealedSet.size % 2 === 0 ? middle + offset : middle - offset - 1;
-        if (nextIndex >= 0 && nextIndex < textLength && !revealedSet.has(nextIndex)) {
+        if (
+          nextIndex >= 0 &&
+          nextIndex < textLength &&
+          !revealedSet.has(nextIndex)
+        ) {
           return nextIndex;
         }
         for (let i = 0; i < textLength; i += 1) {
@@ -151,7 +157,7 @@ export default function DecryptedText({
             observer?.disconnect();
           });
         },
-        { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
+        { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
       );
       if (containerRef.current) observer.observe(containerRef.current);
     };
@@ -161,7 +167,10 @@ export default function DecryptedText({
       watch();
     };
 
-    if (waitForPageReady && !document.documentElement.classList.contains('page-ready')) {
+    if (
+      waitForPageReady &&
+      !document.documentElement.classList.contains('page-ready')
+    ) {
       const mo = new MutationObserver(() => {
         if (document.documentElement.classList.contains('page-ready')) {
           mo.disconnect();
@@ -193,13 +202,15 @@ export default function DecryptedText({
       ref={containerRef}
       className={`decrypted-text ${parentClassName} ${isActive ? 'is-active' : ''}`.trim()}
     >
-      <span className='sr-only'>{text}</span>
-      <span aria-hidden='true'>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
         {displayText.split('').map((char, index) => {
           const revealed =
             revealedIndices.has(index) || (!isAnimating && isDecrypted);
           const isItalic =
-            italicRange && index >= italicRange.start && index < italicRange.end;
+            italicRange &&
+            index >= italicRange.start &&
+            index < italicRange.end;
           return (
             <span
               key={`${char}-${index}`}

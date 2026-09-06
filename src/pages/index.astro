@@ -11,12 +11,12 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title='Adrian Jimenez | Full-Stack Web Developer'>
-  <TargetCursor client:only='react' hoverDuration={0.35} />
+<Layout title="Adrian Jimenez | Full-Stack Web Developer">
+  <TargetCursor client:only="react" hoverDuration={0.35} />
   <Navbar client:load />
   <Hero />
 
-  <main class='site-main content-body'>
+  <main class="site-main content-body">
     <SocialSidebar client:load />
     <ScrollRail client:load />
     <About />
@@ -25,5 +25,5 @@ import Footer from '../components/Footer.astro';
     <Footer />
   </main>
 
-  <script src='../scripts/reveal.js'></script>
+  <script src="../scripts/reveal.js"></script>
 </Layout>

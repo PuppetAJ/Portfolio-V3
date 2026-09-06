@@ -15,15 +15,15 @@ import { subscribeTheme } from '../lib/theme.js';
 function ArchNode({ data }) {
   return (
     <div className={data.accent ? 'work-node is-accent' : 'work-node'}>
-      <Handle type='target' position={Position.Left} id='left' />
-      <Handle type='target' position={Position.Top} id='top' />
-      <span className='work-node__dot' aria-hidden='true' />
-      <div className='work-node__copy'>
-        <p className='work-node__title'>{data.label}</p>
-        <p className='work-node__meta'>{data.meta}</p>
+      <Handle type="target" position={Position.Left} id="left" />
+      <Handle type="target" position={Position.Top} id="top" />
+      <span className="work-node__dot" aria-hidden="true" />
+      <div className="work-node__copy">
+        <p className="work-node__title">{data.label}</p>
+        <p className="work-node__meta">{data.meta}</p>
       </div>
-      <Handle type='source' position={Position.Right} id='right' />
-      <Handle type='source' position={Position.Bottom} id='bottom' />
+      <Handle type="source" position={Position.Right} id="right" />
+      <Handle type="source" position={Position.Bottom} id="bottom" />
     </div>
   );
 }
@@ -65,10 +65,38 @@ const DIAGRAMS = {
       },
     ],
     edges: [
-      { id: 'c-a', source: 'client', target: 'api', sourceHandle: 'right', targetHandle: 'left', label: 'HTTPS' },
-      { id: 'a-m', source: 'api', target: 'mongo', sourceHandle: 'right', targetHandle: 'left', label: 'CRUD' },
-      { id: 'a-j', source: 'api', target: 'auth', sourceHandle: 'bottom', targetHandle: 'top', label: 'VERIFY' },
-      { id: 'a-f', source: 'api', target: 'forum', sourceHandle: 'bottom', targetHandle: 'left', label: 'WRITE' },
+      {
+        id: 'c-a',
+        source: 'client',
+        target: 'api',
+        sourceHandle: 'right',
+        targetHandle: 'left',
+        label: 'HTTPS',
+      },
+      {
+        id: 'a-m',
+        source: 'api',
+        target: 'mongo',
+        sourceHandle: 'right',
+        targetHandle: 'left',
+        label: 'CRUD',
+      },
+      {
+        id: 'a-j',
+        source: 'api',
+        target: 'auth',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
+        label: 'VERIFY',
+      },
+      {
+        id: 'a-f',
+        source: 'api',
+        target: 'forum',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
+        label: 'WRITE',
+      },
     ],
   },
   ecommerce: {
@@ -105,10 +133,38 @@ const DIAGRAMS = {
       },
     ],
     edges: [
-      { id: 'c-a', source: 'client', target: 'api', sourceHandle: 'right', targetHandle: 'left', label: 'HTTPS' },
-      { id: 'a-p', source: 'api', target: 'pg', sourceHandle: 'right', targetHandle: 'left', label: 'SQL' },
-      { id: 'a-s', source: 'api', target: 'stripe', sourceHandle: 'bottom', targetHandle: 'left', label: 'PAY' },
-      { id: 'a-g', source: 'api', target: 'oauth', sourceHandle: 'bottom', targetHandle: 'top', label: 'AUTH' },
+      {
+        id: 'c-a',
+        source: 'client',
+        target: 'api',
+        sourceHandle: 'right',
+        targetHandle: 'left',
+        label: 'HTTPS',
+      },
+      {
+        id: 'a-p',
+        source: 'api',
+        target: 'pg',
+        sourceHandle: 'right',
+        targetHandle: 'left',
+        label: 'SQL',
+      },
+      {
+        id: 'a-s',
+        source: 'api',
+        target: 'stripe',
+        sourceHandle: 'bottom',
+        targetHandle: 'left',
+        label: 'PAY',
+      },
+      {
+        id: 'a-g',
+        source: 'api',
+        target: 'oauth',
+        sourceHandle: 'bottom',
+        targetHandle: 'top',
+        label: 'AUTH',
+      },
     ],
   },
 };
@@ -141,7 +197,7 @@ export default function ProjectDiagram({ diagram }) {
 
   return (
     <ReactFlowProvider>
-      <div className='work-flow'>
+      <div className="work-flow">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -164,12 +220,14 @@ export default function ProjectDiagram({ diagram }) {
         >
           <Background
             variant={BackgroundVariant.Dots}
-            color={light ? 'rgba(22, 22, 26, 0.34)' : 'rgba(237, 237, 234, 0.14)'}
+            color={
+              light ? 'rgba(22, 22, 26, 0.34)' : 'rgba(237, 237, 234, 0.14)'
+            }
             gap={18}
             size={1.25}
           />
         </ReactFlow>
-        <p className='work-flow__hint'>Drag to pan</p>
+        <p className="work-flow__hint">Drag to pan</p>
       </div>
     </ReactFlowProvider>
   );

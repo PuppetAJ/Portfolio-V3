@@ -39,30 +39,34 @@ const {
 } = project;
 ---
 
-<article class:list={['work-case', flip && 'work-case--flip']} id={project.id} data-reveal-group>
-  <div class='work-case__copy'>
-    <p class='work-case__kicker' data-reveal>
-      <span class='idx'>{kicker}</span>
-      <span class='sep' aria-hidden='true'>|</span>
+<article
+  class:list={['work-case', flip && 'work-case--flip']}
+  id={project.id}
+  data-reveal-group
+>
+  <div class="work-case__copy">
+    <p class="work-case__kicker" data-reveal>
+      <span class="idx">{kicker}</span>
+      <span class="sep" aria-hidden="true">|</span>
       {subtitle}
     </p>
-    <h3 class='work-case__title'>
+    <h3 class="work-case__title">
       <DecryptHeading client:visible text={title} delay={220} />
     </h3>
-    <p class='work-case__lede' data-reveal>{lede}</p>
+    <p class="work-case__lede" data-reveal>{lede}</p>
 
-    <div class='work-case__spec-slot' data-reveal='block'>
-      <div class='glass-panel work-case__spec-panel'>
-        <dl class='work-case__spec'>
+    <div class="work-case__spec-slot" data-reveal="block">
+      <div class="glass-panel work-case__spec-panel">
+        <dl class="work-case__spec">
           {
             metrics.map((item) => {
               const Icon = metricIcons.get(item.label);
               return (
-                <div class='work-case__spec-row'>
+                <div class="work-case__spec-row">
                   <dt>
                     {Icon ? (
-                      <span class='contact-spec__box' aria-hidden='true'>
-                        <Icon className='contact-spec__icon' />
+                      <span class="contact-spec__box" aria-hidden="true">
+                        <Icon className="contact-spec__icon" />
                       </span>
                     ) : null}
                     {item.label}
@@ -76,12 +80,12 @@ const {
       </div>
     </div>
 
-    <ul class='work-case__points' data-reveal>
+    <ul class="work-case__points" data-reveal>
       {points.map((point) => <li>{point}</li>)}
     </ul>
   </div>
 
-  <div class='work-case__media' data-reveal='block'>
+  <div class="work-case__media" data-reveal="block">
     <ProjectFigure
       client:visible
       diagram={diagram}
@@ -92,20 +96,20 @@ const {
       kicker={subtitle}
     />
 
-    <ul class='work-case__stack'>
+    <ul class="work-case__stack">
       {stack.map((item) => <li>{item}</li>)}
     </ul>
 
-    <div class='work-case__links'>
-      <a class='cursor-target' href={github} target='_blank' rel='noreferrer'>
+    <div class="work-case__links">
+      <a class="cursor-target" href={github} target="_blank" rel="noreferrer">
         GitHub repo
-        <FiArrowUpRight aria-hidden='true' />
+        <FiArrowUpRight aria-hidden="true" />
       </a>
       {
         live ? (
-          <a class='cursor-target' href={live} target='_blank' rel='noreferrer'>
+          <a class="cursor-target" href={live} target="_blank" rel="noreferrer">
             Live
-            <FiArrowUpRight aria-hidden='true' />
+            <FiArrowUpRight aria-hidden="true" />
           </a>
         ) : (
           <span>Live soon</span>

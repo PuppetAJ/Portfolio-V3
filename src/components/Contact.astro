@@ -34,58 +34,63 @@ const availability = [
 ];
 ---
 
-<section class='site-section site-section--deep' id='contact'>
+<section class="site-section site-section--deep" id="contact">
   <CloseBeams client:load />
-  <div class='site-container'>
+  <div class="site-container">
     <div data-reveal-group>
-      <SectionLabel index='// 04' label='Contact' />
+      <SectionLabel index="// 04" label="Contact" />
     </div>
 
-    <div class='contact-layout'>
-      <div class='contact-close' data-reveal-group>
-        <SectionTitle client:visible text="Let's build something that ships." italic="ships" delay={360} />
-        <p class='contact-lede' data-reveal>
+    <div class="contact-layout">
+      <div class="contact-close" data-reveal-group>
+        <SectionTitle
+          client:visible
+          text="Let's build something that ships."
+          italic="ships"
+          delay={360}
+        />
+        <p class="contact-lede" data-reveal>
           I read everything. Email is the fastest way through — the resume is
           here if you want the short version.
         </p>
 
-        <div class='contact-email' data-reveal>
-          <a class='contact-email__addr cursor-target' href={`mailto:${email}`}
+        <div class="contact-email" data-reveal>
+          <a class="contact-email__addr cursor-target" href={`mailto:${email}`}
             >{email}</a
           >
           <button
-            type='button'
-            class='contact-email__copy cursor-target'
+            type="button"
+            class="contact-email__copy cursor-target"
             data-copy-email={email}
-            aria-live='polite'
+            aria-live="polite"
           >
             Copy
           </button>
         </div>
 
-        <ul class='contact-links'>
+        <ul class="contact-links">
           {
             channels.map(({ href, label }) => (
               <li data-reveal>
                 <a
-                  class='cursor-target'
+                  class="cursor-target"
                   href={href}
-                  target='_blank'
-                  rel='noreferrer'
+                  target="_blank"
+                  rel="noreferrer"
                 >
                   {label}
                   <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    stroke-width='1.75'
-                    stroke-linecap='round'
-                    stroke-linejoin='round'
-                    aria-hidden='true'
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
                   >
-                    <path d='M7 17 17 7'></path>
-                    <path d='M7 7h10v10'></path>
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
                   </svg>
                 </a>
               </li>
@@ -94,24 +99,24 @@ const availability = [
         </ul>
       </div>
 
-      <div class='contact-avail glass-panel' data-reveal-group>
-        <div data-reveal='block'>
-          <p class='about-history__label'>Availability</p>
-          <dl class='about-spec'>
+      <div class="contact-avail glass-panel" data-reveal-group>
+        <div data-reveal="block">
+          <p class="about-history__label">Availability</p>
+          <dl class="about-spec">
             {
               availability.map(({ label, value, Icon }) => (
-                <div class='about-spec__row'>
-                <dt>
-                  <span class='contact-spec__box' aria-hidden='true'>
-                    <Icon className='contact-spec__icon' />
-                  </span>
-                  {label}
-                </dt>
-                <dd>{value}</dd>
-              </div>
-            ))
-          }
-        </dl>
+                <div class="about-spec__row">
+                  <dt>
+                    <span class="contact-spec__box" aria-hidden="true">
+                      <Icon className="contact-spec__icon" />
+                    </span>
+                    {label}
+                  </dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
       </div>
     </div>

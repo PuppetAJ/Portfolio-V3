@@ -36,7 +36,10 @@ export function toggleTheme(event) {
   const next = !isLightTheme();
   const apply = () => applyTheme(next);
 
-  if (typeof document.startViewTransition !== 'function' || prefersReducedMotion()) {
+  if (
+    typeof document.startViewTransition !== 'function' ||
+    prefersReducedMotion()
+  ) {
     apply();
     return next;
   }
@@ -44,7 +47,7 @@ export function toggleTheme(event) {
   const { x, y } = originFromEvent(event);
   const endRadius = Math.hypot(
     Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
+    Math.max(y, window.innerHeight - y)
   );
 
   const transition = document.startViewTransition(apply);
@@ -60,7 +63,7 @@ export function toggleTheme(event) {
           easing: 'cubic-bezier(0.22, 0.08, 0.25, 1)',
           fill: 'both',
           pseudoElement: '::view-transition-new(root)',
-        },
+        }
       );
     })
     .catch(() => {});

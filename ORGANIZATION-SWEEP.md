@@ -140,13 +140,13 @@ through `HeroTopography.jsx`, which is the intended wrapper, not an orphan.
 You are right that it feels off. Twenty-five files sit flat in one directory
 and they are four genuinely different kinds of thing:
 
-| Kind | Files | Why it is different |
-| --- | --- | --- |
-| Page sections | `Hero`, `About`, `Projects`, `Contact`, `Footer` | rendered directly by `index.astro`, one per `<section>` |
-| Section internals | `HeroClock`, `HeroSocials`, `HeroTypewriter`, `HeroStackMarquee`, `HeroTopography`, `ProjectCard`, `ProjectCase`, `ProjectFigure`, `ProjectDiagram`, `SkillsCarousel` | only ever used by one parent section |
-| Site chrome | `Navbar`, `SocialSidebar`, `ScrollRail`, `TargetCursor` | live outside any section, persist across the page |
-| Vendored effects | `Topography` (479 lines), `ui/background-beams`, `ui/decrypted-text`, `CloseBeams` | ported from React Bits / Aceternity, not your code |
-| Primitives | `ui/sheet`, `SectionLabel`, `SectionTitle`, `DecryptHeading` | reused across sections |
+| Kind              | Files                                                                                                                                                                 | Why it is different                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Page sections     | `Hero`, `About`, `Projects`, `Contact`, `Footer`                                                                                                                      | rendered directly by `index.astro`, one per `<section>` |
+| Section internals | `HeroClock`, `HeroSocials`, `HeroTypewriter`, `HeroStackMarquee`, `HeroTopography`, `ProjectCard`, `ProjectCase`, `ProjectFigure`, `ProjectDiagram`, `SkillsCarousel` | only ever used by one parent section                    |
+| Site chrome       | `Navbar`, `SocialSidebar`, `ScrollRail`, `TargetCursor`                                                                                                               | live outside any section, persist across the page       |
+| Vendored effects  | `Topography` (479 lines), `ui/background-beams`, `ui/decrypted-text`, `CloseBeams`                                                                                    | ported from React Bits / Aceternity, not your code      |
+| Primitives        | `ui/sheet`, `SectionLabel`, `SectionTitle`, `DecryptHeading`                                                                                                          | reused across sections                                  |
 
 The `Hero*` and `Project*` prefixes are doing the job a folder should do.
 That prefix-as-namespace pattern is the tell that the directory wants
@@ -227,9 +227,9 @@ In `jsconfig.json`:
     "baseUrl": ".",
     "paths": {
       "@components/*": ["src/components/*"],
-      "@layouts/*":    ["src/layouts/*"],
-      "@lib/*":        ["src/lib/*"],
-      "@styles/*":     ["src/styles/*"]
+      "@layouts/*": ["src/layouts/*"],
+      "@lib/*": ["src/lib/*"],
+      "@styles/*": ["src/styles/*"]
     }
   }
 }

@@ -9,11 +9,11 @@ export default function HeroSocials({ className = '' } = {}) {
             href={href}
             target={href.startsWith('mailto:') ? undefined : '_blank'}
             rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
-            className='cursor-target'
+            className="cursor-target"
             aria-label={label}
           >
-            <Icon aria-hidden='true' />
-            <span className='hidden lg:inline'>{label}</span>
+            <Icon aria-hidden="true" />
+            <span className="hidden lg:inline">{label}</span>
           </a>
         </li>
       ))}

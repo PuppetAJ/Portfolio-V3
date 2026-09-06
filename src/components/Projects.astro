@@ -9,22 +9,22 @@ import ProjectCard from './ProjectCard.astro';
 import { compactProjects, featuredProjects } from '../lib/projects.js';
 ---
 
-<section class='site-section work-section' id='projects'>
-  <div class='site-container'>
+<section class="site-section work-section" id="projects">
+  <div class="site-container">
     <div data-reveal-group>
-      <SectionLabel index='// 03' label='Selected work' />
-      <div class='work-head'>
+      <SectionLabel index="// 03" label="Selected work" />
+      <div class="work-head">
         <SectionTitle client:visible text="Things I've built." delay={360} />
-        <p class='work-stack__caption' data-reveal>MY STACK</p>
+        <p class="work-stack__caption" data-reveal>MY STACK</p>
       </div>
-      <div class='about-stack work-stack' data-reveal='block'>
-        <div class='about-stack__frame'>
+      <div class="about-stack work-stack" data-reveal="block">
+        <div class="about-stack__frame">
           <SkillsCarousel />
         </div>
       </div>
     </div>
 
-    <div class='work-featured'>
+    <div class="work-featured">
       {
         featuredProjects.map((project, index) => (
           <ProjectCase project={project} flip={index % 2 === 1} />
@@ -32,19 +32,19 @@ import { compactProjects, featuredProjects } from '../lib/projects.js';
       }
     </div>
 
-    <p class='work-compact__label' data-reveal-group>
+    <p class="work-compact__label" data-reveal-group>
       <a
-        class='cursor-target'
-        href='https://github.com/PuppetAJ'
-        target='_blank'
-        rel='noreferrer'
+        class="cursor-target"
+        href="https://github.com/PuppetAJ"
+        target="_blank"
+        rel="noreferrer"
         data-reveal
       >
         View all Projects
-        <FiArrowUpRight aria-hidden='true' />
+        <FiArrowUpRight aria-hidden="true" />
       </a>
     </p>
-    <div class='work-compact' data-reveal-group>
+    <div class="work-compact" data-reveal-group>
       {compactProjects.map((project) => <ProjectCard project={project} />)}
     </div>
   </div>

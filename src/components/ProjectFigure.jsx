@@ -28,13 +28,17 @@ export default function ProjectFigure({
   const figureId = `${uid}-figure`;
 
   return (
-    <div className='work-case__figure'>
-      <div className='work-case__tabs' role='tablist' aria-label='Project media'>
+    <div className="work-case__figure">
+      <div
+        className="work-case__tabs"
+        role="tablist"
+        aria-label="Project media"
+      >
         <button
-          type='button'
-          role='tab'
+          type="button"
+          role="tab"
           id={`${uid}-tab-preview`}
-          className='work-case__tab cursor-target'
+          className="work-case__tab cursor-target"
           aria-selected={tab === 'preview'}
           aria-controls={previewId}
           onClick={() => setTab('preview')}
@@ -42,10 +46,10 @@ export default function ProjectFigure({
           <span>01</span> Preview
         </button>
         <button
-          type='button'
-          role='tab'
+          type="button"
+          role="tab"
           id={`${uid}-tab-figure`}
-          className='work-case__tab cursor-target'
+          className="work-case__tab cursor-target"
           aria-selected={tab === 'figure'}
           aria-controls={figureId}
           onClick={() => setTab('figure')}
@@ -54,33 +58,33 @@ export default function ProjectFigure({
         </button>
       </div>
 
-      <div className='work-case__stage'>
+      <div className="work-case__stage">
         <div
           id={previewId}
-          role='tabpanel'
+          role="tabpanel"
           aria-labelledby={`${uid}-tab-preview`}
-          className='work-case__preview'
+          className="work-case__preview"
           hidden={tab !== 'preview'}
         >
           {cover ? (
             <>
               <img src={cover} alt={coverAlt} />
-              <div className='work-case__preview-veil'>
-                <span className='work-case__preview-kicker'>{kicker}</span>
-                <span className='work-case__preview-title'>{title}</span>
+              <div className="work-case__preview-veil">
+                <span className="work-case__preview-kicker">{kicker}</span>
+                <span className="work-case__preview-title">{title}</span>
               </div>
             </>
           ) : (
-            <div className='work-card__mark' aria-hidden='true'>
-              <span className='work-card__mark-kicker'>{kicker}</span>
-              <span className='work-card__mark-title'>{mark || title}</span>
+            <div className="work-card__mark" aria-hidden="true">
+              <span className="work-card__mark-kicker">{kicker}</span>
+              <span className="work-card__mark-title">{mark || title}</span>
             </div>
           )}
         </div>
 
         <div
           id={figureId}
-          role='tabpanel'
+          role="tabpanel"
           aria-labelledby={`${uid}-tab-figure`}
           hidden={tab !== 'figure'}
         >

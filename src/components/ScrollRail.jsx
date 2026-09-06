@@ -18,8 +18,11 @@ export default function ScrollRail() {
     SECTIONS.length > 1 ? (activeIndex / (SECTIONS.length - 1)) * 100 : 0;
 
   return (
-    <aside className='scroll-rail hidden min-[1200px]:flex' aria-label='Section index'>
-      <ol className='scroll-rail__list'>
+    <aside
+      className="scroll-rail hidden min-[1200px]:flex"
+      aria-label="Section index"
+    >
+      <ol className="scroll-rail__list">
         {SECTIONS.map((section) => {
           const active = section.id === activeId;
           return (
@@ -34,33 +37,32 @@ export default function ScrollRail() {
                 aria-label={`${section.index} ${section.label}`}
                 aria-current={active ? 'true' : undefined}
               >
-                <span className='scroll-rail__index'>{section.index}</span>
-                <span className='scroll-rail__name hidden xl:inline'>{section.label}</span>
+                <span className="scroll-rail__index">{section.index}</span>
+                <span className="scroll-rail__name hidden xl:inline">
+                  {section.label}
+                </span>
               </a>
             </li>
           );
         })}
       </ol>
-      <div className='scroll-rail__axis'>
+      <div className="scroll-rail__axis">
         <a
-          className='scroll-rail__chevron cursor-target'
+          className="scroll-rail__chevron cursor-target"
           href={`#${prev.id}`}
           aria-label={`Scroll to ${prev.label}`}
         >
-          <FiChevronUp aria-hidden='true' />
+          <FiChevronUp aria-hidden="true" />
         </a>
-        <span className='scroll-rail__track' aria-hidden='true'>
-          <span
-            className='scroll-rail__tick'
-            style={{ top: `${tickTop}%` }}
-          />
+        <span className="scroll-rail__track" aria-hidden="true">
+          <span className="scroll-rail__tick" style={{ top: `${tickTop}%` }} />
         </span>
         <a
-          className='scroll-rail__chevron cursor-target'
+          className="scroll-rail__chevron cursor-target"
           href={`#${next.id}`}
           aria-label={`Scroll to ${next.label}`}
         >
-          <FiChevronDown aria-hidden='true' />
+          <FiChevronDown aria-hidden="true" />
         </a>
       </div>
     </aside>

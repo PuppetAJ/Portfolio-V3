@@ -213,185 +213,184 @@ export default function Topography({
         return;
       }
 
-    const gl = renderer.gl;
-    gl.clearColor(0, 0, 0, 0);
-    const canvas = gl.canvas;
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.display = 'block';
-    canvas.style.pointerEvents = 'none';
-    container.appendChild(canvas);
+      const gl = renderer.gl;
+      gl.clearColor(0, 0, 0, 0);
+      const canvas = gl.canvas;
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.display = 'block';
+      canvas.style.pointerEvents = 'none';
+      container.appendChild(canvas);
 
-    const geometry = new Triangle(gl);
-    const program = new Program(gl, {
-      vertex,
-      fragment,
-      uniforms: {
-        iTime: { value: 0 },
-        iResolution: { value: new Float32Array([1, 1]) },
-        uSpeed: { value: 0.35 },
-        uMorphAmount: { value: 3.0 },
-        uMorphSpeed: { value: 0.05 },
-        uBands: { value: 2.0 },
-        uThickness: { value: 0.01 },
-        uScale: { value: 1.0 },
-        uPixelSize: { value: 1.0 },
-        uGlow: { value: 0.5 },
-        uColorMode: { value: 0.0 },
-        uContrast: { value: 3.0 },
-        uBrightness: { value: 1.0 },
-        uFillBands: { value: 0.0 },
-        uOpacity: { value: 1.0 },
-        uGrain: { value: 1.0 },
-        uGrainIntensity: { value: 0.05 },
-        uLow: { value: new Float32Array([1, 1, 1]) },
-        uMid: { value: new Float32Array([1, 1, 1]) },
-        uHigh: { value: new Float32Array([1, 1, 1]) },
-        uMouse: { value: new Float32Array([0.5, 0.5]) },
-        uMouseEnabled: { value: 1.0 },
-        uMouseRadius: { value: 0.3 },
-        uMouseStrength: { value: 0.4 },
-        uMouseActive: { value: 0.0 },
-        uCtrlA: { value: new Float32Array([0, 0, 0, 0]) },
-        uCtrlB: { value: new Float32Array([0, 0, 0, 0]) },
-        uCtrlC: { value: new Float32Array([0, 0, 0, 0]) },
-        uCtrlD: { value: new Float32Array([0, 0, 0, 0]) },
-      },
-    });
+      const geometry = new Triangle(gl);
+      const program = new Program(gl, {
+        vertex,
+        fragment,
+        uniforms: {
+          iTime: { value: 0 },
+          iResolution: { value: new Float32Array([1, 1]) },
+          uSpeed: { value: 0.35 },
+          uMorphAmount: { value: 3.0 },
+          uMorphSpeed: { value: 0.05 },
+          uBands: { value: 2.0 },
+          uThickness: { value: 0.01 },
+          uScale: { value: 1.0 },
+          uPixelSize: { value: 1.0 },
+          uGlow: { value: 0.5 },
+          uColorMode: { value: 0.0 },
+          uContrast: { value: 3.0 },
+          uBrightness: { value: 1.0 },
+          uFillBands: { value: 0.0 },
+          uOpacity: { value: 1.0 },
+          uGrain: { value: 1.0 },
+          uGrainIntensity: { value: 0.05 },
+          uLow: { value: new Float32Array([1, 1, 1]) },
+          uMid: { value: new Float32Array([1, 1, 1]) },
+          uHigh: { value: new Float32Array([1, 1, 1]) },
+          uMouse: { value: new Float32Array([0.5, 0.5]) },
+          uMouseEnabled: { value: 1.0 },
+          uMouseRadius: { value: 0.3 },
+          uMouseStrength: { value: 0.4 },
+          uMouseActive: { value: 0.0 },
+          uCtrlA: { value: new Float32Array([0, 0, 0, 0]) },
+          uCtrlB: { value: new Float32Array([0, 0, 0, 0]) },
+          uCtrlC: { value: new Float32Array([0, 0, 0, 0]) },
+          uCtrlD: { value: new Float32Array([0, 0, 0, 0]) },
+        },
+      });
 
-    const mesh = new Mesh(gl, { geometry, program });
-    ctxMap.set(container, { renderer, program, mesh });
+      const mesh = new Mesh(gl, { geometry, program });
+      ctxMap.set(container, { renderer, program, mesh });
 
-    const applyProps = () => {
-      const u = program.uniforms;
-      u.uSpeed.value = speed;
-      u.uMorphAmount.value = morphAmount;
-      u.uMorphSpeed.value = morphSpeed;
-      u.uBands.value = bands;
-      u.uThickness.value = thickness;
-      u.uScale.value = scale;
-      u.uPixelSize.value = pixelSize;
-      u.uGlow.value = glow;
-      u.uColorMode.value = colorModeToFloat(colorMode);
-      u.uContrast.value = contrast;
-      u.uBrightness.value = brightness;
-      u.uFillBands.value = fillBands ? 1.0 : 0.0;
-      u.uOpacity.value = opacity;
-      u.uGrain.value = grain ? 1.0 : 0.0;
-      u.uGrainIntensity.value = grainIntensity;
-      u.uLow.value = new Float32Array(hexToRgb(lowColor));
-      u.uMid.value = new Float32Array(hexToRgb(midColor));
-      u.uHigh.value = new Float32Array(hexToRgb(highColor));
-      u.uMouseEnabled.value = mouseInteraction ? 1.0 : 0.0;
-      u.uMouseRadius.value = mouseRadius;
-      u.uMouseStrength.value = mouseStrength;
-    };
+      const applyProps = () => {
+        const u = program.uniforms;
+        u.uSpeed.value = speed;
+        u.uMorphAmount.value = morphAmount;
+        u.uMorphSpeed.value = morphSpeed;
+        u.uBands.value = bands;
+        u.uThickness.value = thickness;
+        u.uScale.value = scale;
+        u.uPixelSize.value = pixelSize;
+        u.uGlow.value = glow;
+        u.uColorMode.value = colorModeToFloat(colorMode);
+        u.uContrast.value = contrast;
+        u.uBrightness.value = brightness;
+        u.uFillBands.value = fillBands ? 1.0 : 0.0;
+        u.uOpacity.value = opacity;
+        u.uGrain.value = grain ? 1.0 : 0.0;
+        u.uGrainIntensity.value = grainIntensity;
+        u.uLow.value = new Float32Array(hexToRgb(lowColor));
+        u.uMid.value = new Float32Array(hexToRgb(midColor));
+        u.uHigh.value = new Float32Array(hexToRgb(highColor));
+        u.uMouseEnabled.value = mouseInteraction ? 1.0 : 0.0;
+        u.uMouseRadius.value = mouseRadius;
+        u.uMouseStrength.value = mouseStrength;
+      };
 
-    applyProps();
+      applyProps();
 
-    const setSize = () => {
-      const rect = container.getBoundingClientRect();
-      const w = Math.max(1, Math.floor(rect.width));
-      const h = Math.max(1, Math.floor(rect.height));
-      renderer.setSize(w, h);
-      const res = program.uniforms.iResolution.value;
-      res[0] = gl.drawingBufferWidth;
-      res[1] = gl.drawingBufferHeight;
-      renderer.render({ scene: mesh });
-      window.dispatchEvent(new Event('topo:ready'));
-    };
+      const setSize = () => {
+        const rect = container.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+        renderer.setSize(w, h);
+        const res = program.uniforms.iResolution.value;
+        res[0] = gl.drawingBufferWidth;
+        res[1] = gl.drawingBufferHeight;
+        renderer.render({ scene: mesh });
+        window.dispatchEvent(new Event('topo:ready'));
+      };
 
-    const ro = new ResizeObserver(setSize);
-    ro.observe(container);
-    setSize();
+      const ro = new ResizeObserver(setSize);
+      ro.observe(container);
+      setSize();
 
-    const currentMouse = [0.5, 0.5];
-    const targetMouse = [0.5, 0.5];
-    let mouseActive = 0;
-    let mouseActiveTarget = 0;
-    const pointerRoot =
-      container.closest('.site-hero') || container;
+      const currentMouse = [0.5, 0.5];
+      const targetMouse = [0.5, 0.5];
+      let mouseActive = 0;
+      let mouseActiveTarget = 0;
+      const pointerRoot = container.closest('.site-hero') || container;
 
-    const onMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      targetMouse[0] = (e.clientX - rect.left) / rect.width;
-      targetMouse[1] = 1.0 - (e.clientY - rect.top) / rect.height;
-      mouseActiveTarget = 1;
-    };
-    const onMouseLeave = () => {
-      mouseActiveTarget = 0;
-    };
+      const onMouseMove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        targetMouse[0] = (e.clientX - rect.left) / rect.width;
+        targetMouse[1] = 1.0 - (e.clientY - rect.top) / rect.height;
+        mouseActiveTarget = 1;
+      };
+      const onMouseLeave = () => {
+        mouseActiveTarget = 0;
+      };
 
-    pointerRoot.addEventListener('mousemove', onMouseMove);
-    pointerRoot.addEventListener('mouseleave', onMouseLeave);
+      pointerRoot.addEventListener('mousemove', onMouseMove);
+      pointerRoot.addEventListener('mouseleave', onMouseLeave);
 
-    const ctrlArrays = [
-      program.uniforms.uCtrlA.value,
-      program.uniforms.uCtrlB.value,
-      program.uniforms.uCtrlC.value,
-      program.uniforms.uCtrlD.value,
-    ];
+      const ctrlArrays = [
+        program.uniforms.uCtrlA.value,
+        program.uniforms.uCtrlB.value,
+        program.uniforms.uCtrlC.value,
+        program.uniforms.uCtrlD.value,
+      ];
 
-    let raf = 0;
-    let isVisible = true;
-    let isPageVisible = !document.hidden;
-    const t0 = performance.now();
+      let raf = 0;
+      let isVisible = true;
+      let isPageVisible = !document.hidden;
+      const t0 = performance.now();
 
-    const loop = (t) => {
-      const time = (t - t0) * 0.001;
-      const u = program.uniforms;
-      u.iTime.value = time;
+      const loop = (t) => {
+        const time = (t - t0) * 0.001;
+        const u = program.uniforms;
+        u.iTime.value = time;
 
-      const ma = u.uMorphAmount.value;
-      const sp = u.uSpeed.value;
-      const msp = u.uMorphSpeed.value;
-      for (let g = 0; g < 4; g++) {
-        const arr = ctrlArrays[g];
-        const idx = CTRL_INDICES[g];
-        for (let j = 0; j < 4; j++) {
-          const i = idx[j];
-          arr[j] = ma * Math.sin(time * sp * Math.sin(i * msp) + i);
+        const ma = u.uMorphAmount.value;
+        const sp = u.uSpeed.value;
+        const msp = u.uMorphSpeed.value;
+        for (let g = 0; g < 4; g++) {
+          const arr = ctrlArrays[g];
+          const idx = CTRL_INDICES[g];
+          for (let j = 0; j < 4; j++) {
+            const i = idx[j];
+            arr[j] = ma * Math.sin(time * sp * Math.sin(i * msp) + i);
+          }
         }
-      }
 
-      currentMouse[0] += 0.05 * (targetMouse[0] - currentMouse[0]);
-      currentMouse[1] += 0.05 * (targetMouse[1] - currentMouse[1]);
-      u.uMouse.value[0] = currentMouse[0];
-      u.uMouse.value[1] = currentMouse[1];
-      mouseActive += 0.05 * (mouseActiveTarget - mouseActive);
-      u.uMouseActive.value = mouseActive;
+        currentMouse[0] += 0.05 * (targetMouse[0] - currentMouse[0]);
+        currentMouse[1] += 0.05 * (targetMouse[1] - currentMouse[1]);
+        u.uMouse.value[0] = currentMouse[0];
+        u.uMouse.value[1] = currentMouse[1];
+        mouseActive += 0.05 * (mouseActiveTarget - mouseActive);
+        u.uMouseActive.value = mouseActive;
 
-      renderer.render({ scene: mesh });
-      raf = requestAnimationFrame(loop);
-    };
-
-    const tryStart = () => {
-      if (isVisible && isPageVisible && raf === 0) {
+        renderer.render({ scene: mesh });
         raf = requestAnimationFrame(loop);
-      }
-    };
-    const tryStop = () => {
-      if (raf !== 0) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    };
+      };
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-        isVisible ? tryStart() : tryStop();
-      },
-      { threshold: 0 }
-    );
-    io.observe(container);
+      const tryStart = () => {
+        if (isVisible && isPageVisible && raf === 0) {
+          raf = requestAnimationFrame(loop);
+        }
+      };
+      const tryStop = () => {
+        if (raf !== 0) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      };
 
-    const onVisibility = () => {
-      isPageVisible = !document.hidden;
-      isPageVisible ? tryStart() : tryStop();
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-    tryStart();
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+          isVisible ? tryStart() : tryStop();
+        },
+        { threshold: 0 }
+      );
+      io.observe(container);
+
+      const onVisibility = () => {
+        isPageVisible = !document.hidden;
+        isPageVisible ? tryStart() : tryStop();
+      };
+      document.addEventListener('visibilitychange', onVisibility);
+      tryStart();
 
       cleanup = () => {
         tryStop();

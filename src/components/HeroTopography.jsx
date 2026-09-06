@@ -1,22 +1,22 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { subscribeTheme } from "../lib/theme.js";
-import Topography from "./Topography.jsx";
+import { useEffect, useState } from 'react';
+import { subscribeTheme } from '../lib/theme.js';
+import Topography from './Topography.jsx';
 
 const DARK = {
-  lowColor: "#1a1a1e",
-  midColor: "#7a7a82",
-  highColor: "#ececec",
+  lowColor: '#1a1a1e',
+  midColor: '#7a7a82',
+  highColor: '#ececec',
   opacity: 0.1,
 };
 
 // Contours are premultiplied against the page, so light mode needs both a
 // darker palette and more alpha to read against paper.
 const LIGHT = {
-  lowColor: "#b4b2ac",
-  midColor: "#7c7a82",
-  highColor: "#26262b",
+  lowColor: '#b4b2ac',
+  midColor: '#7c7a82',
+  highColor: '#26262b',
   opacity: 0.2,
 };
 

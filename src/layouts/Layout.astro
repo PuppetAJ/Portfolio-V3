@@ -9,41 +9,46 @@ const {
 // og:image and canonical need absolute URLs, so they only render once `site`
 // is set in astro.config.mjs.
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-const ogImage = Astro.site && new URL('/resources/images/profile.jpg', Astro.site);
+const ogImage =
+  Astro.site && new URL('/resources/images/profile.jpg', Astro.site);
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang="en">
   <head>
-    <meta charset='UTF-8' />
-    <meta name='description' content={description} />
-    <meta name='author' content='Adrian Jimenez' />
-    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <meta name='theme-color' content='#0b0b0d' />
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Adrian Jimenez" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0d" />
 
-    {canonical && <link rel='canonical' href={canonical.href} />}
-    <meta property='og:type' content='website' />
-    <meta property='og:site_name' content='Adrian Jimenez' />
-    <meta property='og:title' content={title} />
-    <meta property='og:description' content={description} />
-    {canonical && <meta property='og:url' content={canonical.href} />}
-    {ogImage && <meta property='og:image' content={ogImage.href} />}
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Jimenez" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {ogImage && <meta property="og:image" content={ogImage.href} />}
     <meta
-      name='twitter:card'
+      name="twitter:card"
       content={ogImage ? 'summary_large_image' : 'summary'}
     />
-    <meta name='twitter:title' content={title} />
-    <meta name='twitter:description' content={description} />
-    {ogImage && <meta name='twitter:image' content={ogImage.href} />}
-    <link rel='icon' href='/resources/favicon/favicon.svg' type='image/svg+xml' />
-    <link rel='icon' href='/resources/favicon/favicon.ico' sizes='any' />
-    <link rel='preconnect' href='https://fonts.googleapis.com' />
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage.href} />}
     <link
-      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap'
-      rel='stylesheet'
+      rel="icon"
+      href="/resources/favicon/favicon.svg"
+      type="image/svg+xml"
     />
-    <meta name='generator' content={Astro.generator} />
+    <link rel="icon" href="/resources/favicon/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <script is:inline>
       (function () {
@@ -134,7 +139,11 @@ const ogImage = Astro.site && new URL('/resources/images/profile.jpg', Astro.sit
           if (!last) return;
           last.addEventListener('transitionend', function (event) {
             if (event.target !== last) return;
-            if (event.propertyName !== 'transform' && event.propertyName !== 'opacity') return;
+            if (
+              event.propertyName !== 'transform' &&
+              event.propertyName !== 'opacity'
+            )
+              return;
             root.classList.add('page-wipe-done');
           });
         });
@@ -142,15 +151,15 @@ const ogImage = Astro.site && new URL('/resources/images/profile.jpg', Astro.sit
     </script>
   </head>
   <body>
-    <div class='page-wipe' aria-hidden='true'>
-      <span class='page-wipe__sheet page-wipe__sheet--a'>
-        <span class='page-wipe__shimmer'>
-          <span class='page-wipe__pct'>1%</span>
-          <span class='page-wipe__shimmer-bar'></span>
+    <div class="page-wipe" aria-hidden="true">
+      <span class="page-wipe__sheet page-wipe__sheet--a">
+        <span class="page-wipe__shimmer">
+          <span class="page-wipe__pct">1%</span>
+          <span class="page-wipe__shimmer-bar"></span>
         </span>
       </span>
-      <span class='page-wipe__sheet page-wipe__sheet--b'></span>
-      <span class='page-wipe__sheet page-wipe__sheet--c'></span>
+      <span class="page-wipe__sheet page-wipe__sheet--b"></span>
+      <span class="page-wipe__sheet page-wipe__sheet--c"></span>
     </div>
     <slot />
   </body>

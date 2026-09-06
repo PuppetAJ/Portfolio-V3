@@ -14,19 +14,19 @@ and never improvise a new size. Pulled from their live CSS / markup.
 
 ### Brittany Chiang (Tailwind, Inter, slate palette)
 
-| Role | Classes | Reads as |
-| --- | --- | --- |
-| Name (h1) | `text-4xl sm:text-5xl font-bold tracking-tight text-slate-200` | brightest thing on the page |
-| Tagline (h2) | `text-lg sm:text-xl font-medium tracking-tight text-slate-200` | same shade as the name, much smaller |
-| Body | `text-slate-400` (page default), `text-sm leading-normal` inside entries | the resting tone |
-| Inline emphasis in body | `font-medium text-slate-200` | pops because body is slate-400 |
-| Section label (mobile) | `text-sm font-bold uppercase tracking-widest text-slate-200` | |
-| Nav | `text-xs font-bold uppercase tracking-widest text-slate-500` → `text-slate-200` on active | |
-| Dates | `text-xs font-semibold uppercase tracking-wide text-slate-500` | quietest tier |
-| Entry title (h3) | `font-medium leading-snug text-slate-200` (base size, not large) | |
-| Entry secondary roles | `text-slate-500` | |
-| Tags | `rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300` | only place teal appears at rest |
-| Hover | teal on title text + arrow; siblings drop to `opacity-50` | hierarchy through interaction |
+| Role                    | Classes                                                                                   | Reads as                             |
+| ----------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------ |
+| Name (h1)               | `text-4xl sm:text-5xl font-bold tracking-tight text-slate-200`                            | brightest thing on the page          |
+| Tagline (h2)            | `text-lg sm:text-xl font-medium tracking-tight text-slate-200`                            | same shade as the name, much smaller |
+| Body                    | `text-slate-400` (page default), `text-sm leading-normal` inside entries                  | the resting tone                     |
+| Inline emphasis in body | `font-medium text-slate-200`                                                              | pops because body is slate-400       |
+| Section label (mobile)  | `text-sm font-bold uppercase tracking-widest text-slate-200`                              |                                      |
+| Nav                     | `text-xs font-bold uppercase tracking-widest text-slate-500` → `text-slate-200` on active |                                      |
+| Dates                   | `text-xs font-semibold uppercase tracking-wide text-slate-500`                            | quietest tier                        |
+| Entry title (h3)        | `font-medium leading-snug text-slate-200` (base size, not large)                          |                                      |
+| Entry secondary roles   | `text-slate-500`                                                                          |                                      |
+| Tags                    | `rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300`       | only place teal appears at rest      |
+| Hover                   | teal on title text + arrow; siblings drop to `opacity-50`                                 | hierarchy through interaction        |
 
 Key takeaways: **three slate tiers** (200 / 400 / 500), **entry titles are
 body-sized but brighter**, dates are the smallest and dimmest, and the accent
@@ -38,26 +38,26 @@ Our tokens (`--ink #ededea`, `--ink-muted #a0a0a8`, `--ink-dim #80808a`,
 `--accent #8a7bff`, `--accent-ink #b9afff`, `--line-strong #2e2e35`) are
 literally the same values as his. The difference is in the mapping.
 
-| Role | His rule |
-| --- | --- |
-| h1 | `clamp(44px, 7.4vw, 84px)`, 600, `-0.03em`, **`#fff`** (brighter than `--ink`) |
-| Section title | `clamp(34px, 4.6vw, 52px)`, 600, `-0.02em`, `#fff` |
-| Case title | `clamp(28px, 3vw, 38px)`, 600, `#fff` |
-| Hero description | 18px, `--ink-muted`, lh 1.75; `strong { color: var(--ink); font-weight: 600 }` |
-| Hero minor line | 13px `--ink-dim`; links inside `--ink-muted` 600 |
-| Proof line | mono 11.5px, `0.04em`, `--ink-dim`; separators coloured **`--line-strong`** |
-| Section label | mono 12px, 500, `0.14em`, uppercase, `--ink-dim`; index in `--accent-ink` |
-| Case kicker | mono 11.5px, 500, `0.12em`, uppercase, `--accent-ink` |
-| Case body | 15.5px `--ink-muted` lh 1.75 |
-| Case meta / stack | mono 11.5px `--ink-dim` |
-| Plain link | 13.5px 600 `--ink-muted` → `--ink` on hover |
-| Timeline role | 17px 600 `#fff` |
-| Timeline company | 14px `--ink-muted` |
-| Timeline dates | mono 11.5px `--ink-dim` |
-| Timeline impact | 13.5px `--ink-dim` lh 1.75 |
-| Stat number | serif 44px `--ink`; stat label mono 11px `--ink-dim` |
-| Skill list | mono 13px `--ink-muted`; `.skill.core` is `--ink` 500 |
-| Footer | mono 11.5px `--ink-dim` |
+| Role              | His rule                                                                       |
+| ----------------- | ------------------------------------------------------------------------------ |
+| h1                | `clamp(44px, 7.4vw, 84px)`, 600, `-0.03em`, **`#fff`** (brighter than `--ink`) |
+| Section title     | `clamp(34px, 4.6vw, 52px)`, 600, `-0.02em`, `#fff`                             |
+| Case title        | `clamp(28px, 3vw, 38px)`, 600, `#fff`                                          |
+| Hero description  | 18px, `--ink-muted`, lh 1.75; `strong { color: var(--ink); font-weight: 600 }` |
+| Hero minor line   | 13px `--ink-dim`; links inside `--ink-muted` 600                               |
+| Proof line        | mono 11.5px, `0.04em`, `--ink-dim`; separators coloured **`--line-strong`**    |
+| Section label     | mono 12px, 500, `0.14em`, uppercase, `--ink-dim`; index in `--accent-ink`      |
+| Case kicker       | mono 11.5px, 500, `0.12em`, uppercase, `--accent-ink`                          |
+| Case body         | 15.5px `--ink-muted` lh 1.75                                                   |
+| Case meta / stack | mono 11.5px `--ink-dim`                                                        |
+| Plain link        | 13.5px 600 `--ink-muted` → `--ink` on hover                                    |
+| Timeline role     | 17px 600 `#fff`                                                                |
+| Timeline company  | 14px `--ink-muted`                                                             |
+| Timeline dates    | mono 11.5px `--ink-dim`                                                        |
+| Timeline impact   | 13.5px `--ink-dim` lh 1.75                                                     |
+| Stat number       | serif 44px `--ink`; stat label mono 11px `--ink-dim`                           |
+| Skill list        | mono 13px `--ink-muted`; `.skill.core` is `--ink` 500                          |
+| Footer            | mono 11.5px `--ink-dim`                                                        |
 
 Key takeaways: **four tiers, not three** (`#fff` titles, `--ink`, `--ink-muted`,
 `--ink-dim`) plus `--line-strong` for separators. **Only two mono sizes**
@@ -112,15 +112,15 @@ Add one token so titles can sit above body, and a name for separators.
 
 ```css
 :root {
-  --ink-bright: #ffffff;          /* titles only */
-  --ink:        #ededea;          /* values, strong, link hover, entry titles */
-  --ink-muted:  #a0a0a8;          /* body copy, plain links */
-  --ink-dim:    #80808a;          /* labels, dates, meta, captions */
-  --ink-sep:    var(--line-strong); /* · | / separators inside text */
+  --ink-bright: #ffffff; /* titles only */
+  --ink: #ededea; /* values, strong, link hover, entry titles */
+  --ink-muted: #a0a0a8; /* body copy, plain links */
+  --ink-dim: #80808a; /* labels, dates, meta, captions */
+  --ink-sep: var(--line-strong); /* · | / separators inside text */
 }
 html.light {
-  --ink-bright: #0e0e12;          /* one step darker than --ink #16161a */
-  --ink-sep:    var(--line-strong);
+  --ink-bright: #0e0e12; /* one step darker than --ink #16161a */
+  --ink-sep: var(--line-strong);
 }
 ```
 
@@ -137,17 +137,17 @@ Rules:
 
 ### 3b. Type scale (replace the ad-hoc sizes)
 
-| Token | Value | Font | Used for |
-| --- | --- | --- | --- |
-| `--fs-display` | `clamp(2.85rem, 10vw + .4rem, 10.25rem)` | Outfit 700 | hero name (unchanged) |
-| `--fs-h2` | `clamp(2.1rem, 4vw, 3rem)` | Outfit 600, `-0.02em`, lh 1.08 | `.section-title` (drop the `.work-head` override) |
-| `--fs-h3` | `clamp(1.6rem, 2.6vw, 2.15rem)` | Outfit 600, lh 1.1 | `.work-case__title` |
-| `--fs-lede` | `1.125rem` (18px) | Inter 400, lh 1.7 | hero blurb, about blurb, case lede, contact lede |
-| `--fs-body` | `0.9375rem` (15px) | Inter 400, lh 1.65 | role points, case points, card description, footer bio |
-| `--fs-entry` | `1.0625rem` (17px) | Inter 600 | `.about-role__title`, `.work-card__head h3`, footer name |
-| `--fs-small` | `0.8125rem` (13px) | Inter 400/600 | company line, plain links, `dd` values in spec panels |
-| `--fs-mono` | `0.75rem` (12px) | JetBrains Mono 500, `0.12em`, uppercase | section label, kickers, nav, spec `dt`, footer kickers |
-| `--fs-meta` | `0.6875rem` (11px) | JetBrains Mono 400, `0.04em` | dates, stack chips, clock, captions, footer bar, proof line |
+| Token          | Value                                    | Font                                    | Used for                                                    |
+| -------------- | ---------------------------------------- | --------------------------------------- | ----------------------------------------------------------- |
+| `--fs-display` | `clamp(2.85rem, 10vw + .4rem, 10.25rem)` | Outfit 700                              | hero name (unchanged)                                       |
+| `--fs-h2`      | `clamp(2.1rem, 4vw, 3rem)`               | Outfit 600, `-0.02em`, lh 1.08          | `.section-title` (drop the `.work-head` override)           |
+| `--fs-h3`      | `clamp(1.6rem, 2.6vw, 2.15rem)`          | Outfit 600, lh 1.1                      | `.work-case__title`                                         |
+| `--fs-lede`    | `1.125rem` (18px)                        | Inter 400, lh 1.7                       | hero blurb, about blurb, case lede, contact lede            |
+| `--fs-body`    | `0.9375rem` (15px)                       | Inter 400, lh 1.65                      | role points, case points, card description, footer bio      |
+| `--fs-entry`   | `1.0625rem` (17px)                       | Inter 600                               | `.about-role__title`, `.work-card__head h3`, footer name    |
+| `--fs-small`   | `0.8125rem` (13px)                       | Inter 400/600                           | company line, plain links, `dd` values in spec panels       |
+| `--fs-mono`    | `0.75rem` (12px)                         | JetBrains Mono 500, `0.12em`, uppercase | section label, kickers, nav, spec `dt`, footer kickers      |
+| `--fs-meta`    | `0.6875rem` (11px)                       | JetBrains Mono 400, `0.04em`            | dates, stack chips, clock, captions, footer bar, proof line |
 
 Two mono sizes only. Everything at 0.58 / 0.62 / 0.66 / 0.68 / 0.70 / 0.72 /
 0.78rem collapses into `--fs-mono` or `--fs-meta`.
@@ -155,17 +155,52 @@ Two mono sizes only. Everything at 0.58 / 0.62 / 0.66 / 0.68 / 0.70 / 0.72 /
 ### 3c. Shared utility rules
 
 ```css
-.t-lede  { font-size: var(--fs-lede); line-height: 1.7; color: var(--ink-muted); }
-.t-lede strong, .t-body strong { color: var(--ink); font-weight: 600; }
-.t-body  { font-size: var(--fs-body); line-height: 1.65; color: var(--ink-muted); }
-.t-mono  { font: 500 var(--fs-mono)/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
-.t-meta  { font: 400 var(--fs-meta)/1.5 var(--mono); letter-spacing: .04em; color: var(--ink-dim); }
-.t-link  { font-size: var(--fs-small); font-weight: 600; color: var(--ink-muted); }
-.t-link:hover { color: var(--ink); }
-.t-sep   { color: var(--ink-sep); }
-.tag     { font: 500 var(--fs-meta)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
-           color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 12%, transparent);
-           padding: .3em .7em; border-radius: 999px; }
+.t-lede {
+  font-size: var(--fs-lede);
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+.t-lede strong,
+.t-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.t-body {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+.t-mono {
+  font: 500 var(--fs-mono)/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.t-meta {
+  font: 400 var(--fs-meta)/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+.t-link {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.t-link:hover {
+  color: var(--ink);
+}
+.t-sep {
+  color: var(--ink-sep);
+}
+.tag {
+  font: 500 var(--fs-meta)/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+}
 ```
 
 (Names are suggestions. Keep them as plain classes in `foundation.css`; no
@@ -191,7 +226,7 @@ the Astro files.
 - **Role line**: drop from 700 → 500, cap at `clamp(1.2rem, 2vw, 1.5rem)`,
   colour `--ink-muted` with the typed word in `--accent-ink`. It becomes a
   subtitle instead of a second headline. (Brittany's h2 is `text-xl
-  font-medium`, one tier under the name.)
+font-medium`, one tier under the name.)
 - **Blurb** → `.t-lede` with two `<strong>` phrases:
   "Full-stack work in **React and Node**, from APIs to
   **high-frame-rate interfaces**". This is the single biggest hierarchy win
@@ -245,7 +280,7 @@ the Astro files.
   dim at rest).
 - `.work-case__points li` → `.t-body`.
 - `.work-case__stack li` → `.tag` pills (Brittany's `bg-teal-400/10
-  text-teal-300`). This is the one place accent shows at rest in the case,
+text-teal-300`). This is the one place accent shows at rest in the case,
   and it separates "stack" from "meta" visually.
 - `.work-case__links a` → `.t-link` in sentence case with the arrow icon.
   Drop uppercase; keep the underline-on-hover. "Live soon" → `.t-meta`.
@@ -267,7 +302,7 @@ the Astro files.
 
 - `.section-title` → `--ink-bright`, `--fs-h2`.
 - `.contact-lede` → `.t-lede`, `<strong>Email is the fastest way
-  through</strong>`.
+through</strong>`.
 - Email address stays Outfit + `--accent-ink`: it is the one intentional
   accent focal in this section. Copy button → `.t-meta` with a hairline
   border, hover `--ink`.

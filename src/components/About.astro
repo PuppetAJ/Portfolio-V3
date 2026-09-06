@@ -42,42 +42,46 @@ const roles = [
 ];
 ---
 
-<section class='site-section site-section--deep' id='about'>
-  <div class='site-container'>
+<section class="site-section site-section--deep" id="about">
+  <div class="site-container">
     <div data-reveal-group>
-      <SectionLabel index='// 02' label='About' />
-      <SectionTitle client:visible text="Engineering with curiosity." italic="curiosity" />
+      <SectionLabel index="// 02" label="About" />
+      <SectionTitle
+        client:visible
+        text="Engineering with curiosity."
+        italic="curiosity"
+      />
     </div>
 
-    <div class='about-layout'>
-      <div class='about-identity' data-reveal-group>
-        <div class='about-identity__photo-slot' data-reveal='block'>
+    <div class="about-layout">
+      <div class="about-identity" data-reveal-group>
+        <div class="about-identity__photo-slot" data-reveal="block">
           <img
-            class='about-identity__img cursor-target'
-            src='/resources/images/profile.jpg'
-            alt='Adrian Jimenez'
-            width='640'
-            height='800'
-            decoding='async'
+            class="about-identity__img cursor-target"
+            src="/resources/images/profile.jpg"
+            alt="Adrian Jimenez"
+            width="640"
+            height="800"
+            decoding="async"
           />
         </div>
-        <p class='about-identity__cap'>Adrian Jimenez · Building since 2022</p>
+        <p class="about-identity__cap">Adrian Jimenez · Building since 2022</p>
 
-        <p class='about-blurb' data-reveal>
+        <p class="about-blurb" data-reveal>
           Full-stack engineer with 2+ years shipping PERN/MERN work and running
           it on Kubernetes — from brand and interface down to the servers they
           run on.
         </p>
 
-        <div class='about-identity__spec-slot' data-reveal='block'>
-          <div class='glass-panel about-identity__spec'>
-            <dl class='about-spec'>
+        <div class="about-identity__spec-slot" data-reveal="block">
+          <div class="glass-panel about-identity__spec">
+            <dl class="about-spec">
               {
                 spec.map(({ label, value, Icon }) => (
-                  <div class='about-spec__row' data-reveal>
+                  <div class="about-spec__row" data-reveal>
                     <dt>
-                      <span class='contact-spec__box' aria-hidden='true'>
-                        <Icon className='contact-spec__icon' />
+                      <span class="contact-spec__box" aria-hidden="true">
+                        <Icon className="contact-spec__icon" />
                       </span>
                       {label}
                     </dt>
@@ -90,18 +94,18 @@ const roles = [
         </div>
       </div>
 
-      <div class='about-history' data-reveal-group>
-        <p class='about-history__label' data-reveal>Experience / Education</p>
-        <ol class='about-timeline'>
+      <div class="about-history" data-reveal-group>
+        <p class="about-history__label" data-reveal>Experience / Education</p>
+        <ol class="about-timeline">
           {
             roles.map((role) => (
-              <li class='about-role' data-reveal>
-                <div class='about-role__head'>
-                  <h3 class='about-role__title'>{role.title}</h3>
-                  <p class='about-role__dates'>{role.dates}</p>
+              <li class="about-role" data-reveal>
+                <div class="about-role__head">
+                  <h3 class="about-role__title">{role.title}</h3>
+                  <p class="about-role__dates">{role.dates}</p>
                 </div>
-                <p class='about-role__org'>{role.org}</p>
-                <ul class='about-role__points'>
+                <p class="about-role__org">{role.org}</p>
+                <ul class="about-role__points">
                   {role.points.map((point) => (
                     <li>{point}</li>
                   ))}

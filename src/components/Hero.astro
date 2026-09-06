@@ -7,85 +7,86 @@ import HeroTypewriter from './HeroTypewriter.jsx';
 import DecryptHeading from './DecryptHeading.jsx';
 ---
 
-<section class='site-hero' id='landing'>
+<section class="site-hero" id="landing">
   <HeroTopography client:load />
-  <div class='site-hero__focus' aria-hidden='true'></div>
+  <div class="site-hero__focus" aria-hidden="true"></div>
 
-  <div class='site-hero__frame' aria-hidden='true'>
-    <span class='site-corner site-corner--tl'></span>
-    <span class='site-corner site-corner--tr'></span>
-    <span class='site-corner site-corner--bl'></span>
-    <span class='site-corner site-corner--br'></span>
-    <p class='site-hero__frame-label site-hero__frame-label--bl'>Atlanta, GA</p>
+  <div class="site-hero__frame" aria-hidden="true">
+    <span class="site-corner site-corner--tl"></span>
+    <span class="site-corner site-corner--tr"></span>
+    <span class="site-corner site-corner--bl"></span>
+    <span class="site-corner site-corner--br"></span>
+    <p class="site-hero__frame-label site-hero__frame-label--bl">Atlanta, GA</p>
   </div>
 
-  <div class='site-hero__content site-container'>
-    <div class='site-hero__status'>
-      <div class='status-pill'>
-        <span class='status-pill__dot' aria-hidden='true'></span>
+  <div class="site-hero__content site-container">
+    <div class="site-hero__status">
+      <div class="status-pill">
+        <span class="status-pill__dot" aria-hidden="true"></span>
         Open to opportunities
       </div>
-      <p class='site-hero__kicker'>
-        <span class='idx'>// 01</span>
-        <span class='site-hero__kicker-name'> Hero</span>
+      <p class="site-hero__kicker">
+        <span class="idx">// 01</span>
+        <span class="site-hero__kicker-name"> Hero</span>
       </p>
-      <span class='site-hero__status-rule' aria-hidden='true'></span>
-      <HeroSocials client:load className='site-hero__socs--bar' />
+      <span class="site-hero__status-rule" aria-hidden="true"></span>
+      <HeroSocials client:load className="site-hero__socs--bar" />
     </div>
 
     <h1>
       <DecryptHeading
         client:load
-        text='Adrian'
-        parentClassName='site-hero__given'
+        text="Adrian"
+        parentClassName="site-hero__given"
         waitForPageReady
         delay={80}
       />
       <DecryptHeading
         client:load
-        text='Jimenez'
-        parentClassName='site-hero__family'
+        text="Jimenez"
+        parentClassName="site-hero__family"
         waitForPageReady
         delay={260}
       />
     </h1>
 
     <HeroTypewriter client:load />
-    <p class='site-hero__blurb'>
-      I take systems apart to see how they work — then put them back together
-      in ways that feel new. Full-stack work in React and Node, from APIs to
+    <p class="site-hero__blurb">
+      I take systems apart to see how they work — then put them back together in
+      ways that feel new. Full-stack work in React and Node, from APIs to
       high-frame-rate interfaces, every line there with intent.
     </p>
 
-    <div class='site-hero__actions'>
-      <div class='site-hero__cta'>
-        <a class='btn-primary cursor-target' href='mailto:adrianj.web@gmail.com'
+    <div class="site-hero__actions">
+      <div class="site-hero__cta">
+        <a class="btn-primary cursor-target" href="mailto:adrianj.web@gmail.com"
           >Let's Talk</a
         >
-        <a class='site-hero__work cursor-target' href='#projects'>
+        <a class="site-hero__work cursor-target" href="#projects">
           Selected work
-          <span class='site-hero__work-chevron' aria-hidden='true'>
+          <span class="site-hero__work-chevron" aria-hidden="true">
             <FiChevronDown />
           </span>
         </a>
       </div>
-      <span class='site-hero__work-rule' aria-hidden='true'></span>
-      <HeroSocials client:load className='site-hero__socs--stack' />
+      <span class="site-hero__work-rule" aria-hidden="true"></span>
+      <HeroSocials client:load className="site-hero__socs--stack" />
 
-      <span class='site-hero__actions-rule max-md:hidden' aria-hidden='true'></span>
+      <span class="site-hero__actions-rule max-md:hidden" aria-hidden="true"
+      ></span>
 
-      <div class='site-hero__aside'>
-        <ul class='site-hero__stack'>
-          <li class='cursor-target'>React</li>
-          <li class='cursor-target'>Node</li>
-          <li class='cursor-target'>Express</li>
-          <li class='cursor-target'>PostgreSQL</li>
-          <li class='cursor-target'>Figma</li>
+      <div class="site-hero__aside">
+        <ul class="site-hero__stack">
+          <li class="cursor-target">React</li>
+          <li class="cursor-target">Node</li>
+          <li class="cursor-target">Express</li>
+          <li class="cursor-target">PostgreSQL</li>
+          <li class="cursor-target">Figma</li>
         </ul>
         <HeroStackMarquee />
       </div>
     </div>
   </div>
 
-  <a class='site-hero__scroll cursor-target' href='#about'>Scroll</a>
+  <a class="site-hero__scroll cursor-target" href="#about">Scroll</a>
 </section>

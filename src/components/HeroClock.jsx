@@ -51,10 +51,8 @@ export default function HeroClock({ className = '' } = {}) {
 
   return (
     <time className={cn('site-clock', className)} dateTime={stamp.full}>
-      <span className='site-clock__full hidden xl:inline'>{stamp.full}</span>
-      <span className='site-clock__short inline xl:hidden'>
-        {stamp.short}
-      </span>
+      <span className="site-clock__full hidden xl:inline">{stamp.full}</span>
+      <span className="site-clock__short inline xl:hidden">{stamp.short}</span>
     </time>
   );
 }

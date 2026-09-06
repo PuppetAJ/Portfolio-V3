@@ -161,7 +161,11 @@ export default function TargetCursor({
       }
       spinTl.current = gsap
         .timeline({ repeat: -1 })
-        .to(cursor, { rotation: '+=360', duration: spinDuration, ease: 'none' });
+        .to(cursor, {
+          rotation: '+=360',
+          duration: spinDuration,
+          ease: 'none',
+        });
     };
 
     createSpinTimeline();
@@ -436,13 +440,11 @@ export default function TargetCursor({
     if (skipCustomCursor || !cursorRef.current || !spinTl.current) return;
     if (spinTl.current.isActive()) {
       spinTl.current.kill();
-      spinTl.current = gsap
-        .timeline({ repeat: -1 })
-        .to(cursorRef.current, {
-          rotation: '+=360',
-          duration: spinDuration,
-          ease: 'none',
-        });
+      spinTl.current = gsap.timeline({ repeat: -1 }).to(cursorRef.current, {
+        rotation: '+=360',
+        duration: spinDuration,
+        ease: 'none',
+      });
     }
   }, [spinDuration, skipCustomCursor]);
 
@@ -451,26 +453,26 @@ export default function TargetCursor({
   }
 
   return (
-    <div ref={cursorRef} className='target-cursor-wrapper'>
+    <div ref={cursorRef} className="target-cursor-wrapper">
       <div
         ref={dotRef}
-        className='target-cursor-dot'
+        className="target-cursor-dot"
         style={{ backgroundColor: cursorColor }}
       />
       <div
-        className='target-cursor-corner corner-tl'
+        className="target-cursor-corner corner-tl"
         style={{ borderColor: cursorColor }}
       />
       <div
-        className='target-cursor-corner corner-tr'
+        className="target-cursor-corner corner-tr"
         style={{ borderColor: cursorColor }}
       />
       <div
-        className='target-cursor-corner corner-br'
+        className="target-cursor-corner corner-br"
         style={{ borderColor: cursorColor }}
       />
       <div
-        className='target-cursor-corner corner-bl'
+        className="target-cursor-corner corner-bl"
         style={{ borderColor: cursorColor }}
       />
     </div>

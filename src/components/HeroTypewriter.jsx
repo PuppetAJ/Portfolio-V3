@@ -38,7 +38,13 @@ export default function HeroTypewriter() {
     const current = ROLES[roleIndex];
     const done = !deleting && text === current;
     const empty = deleting && text === '';
-    const delay = done ? HOLD_MS : empty ? GAP_MS : deleting ? DELETE_MS : TYPE_MS;
+    const delay = done
+      ? HOLD_MS
+      : empty
+        ? GAP_MS
+        : deleting
+          ? DELETE_MS
+          : TYPE_MS;
 
     const id = window.setTimeout(() => {
       if (done) {
@@ -58,15 +64,15 @@ export default function HeroTypewriter() {
   }, [text, deleting, roleIndex]);
 
   return (
-    <p className='site-hero__role' aria-live='polite'>
-      <span className='site-hero__role-slot'>
-        <span className='site-hero__role-sizer' aria-hidden='true'>
+    <p className="site-hero__role" aria-live="polite">
+      <span className="site-hero__role-slot">
+        <span className="site-hero__role-sizer" aria-hidden="true">
           I'm a {LONGEST_ROLE}
         </span>
-        <span className='site-hero__role-live'>
-          <span className='site-hero__role-prefix'>I'm a </span>
-          <span className='site-hero__role-typed'>{text}</span>
-          <span className='site-hero__role-caret' aria-hidden='true' />
+        <span className="site-hero__role-live">
+          <span className="site-hero__role-prefix">I'm a </span>
+          <span className="site-hero__role-typed">{text}</span>
+          <span className="site-hero__role-caret" aria-hidden="true" />
         </span>
       </span>
     </p>

@@ -32,17 +32,19 @@ function Sheet({ open: openProp, onOpenChange, children }) {
       if (!controlled) setUncontrolledOpen(next);
       onOpenChange?.(next);
     },
-    [controlled, onOpenChange],
+    [controlled, onOpenChange]
   );
 
   const titleId = useId();
   const descriptionId = useId();
   const value = useMemo(
     () => ({ open, setOpen, titleId, descriptionId }),
-    [open, setOpen, titleId, descriptionId],
+    [open, setOpen, titleId, descriptionId]
   );
 
-  return <SheetContext.Provider value={value}>{children}</SheetContext.Provider>;
+  return (
+    <SheetContext.Provider value={value}>{children}</SheetContext.Provider>
+  );
 }
 
 function SheetTrigger({ asChild = false, children, ...props }) {
@@ -83,7 +85,7 @@ function SheetClose({ asChild = false, children, ...props }) {
   }
 
   return (
-    <button type='button' {...closeProps}>
+    <button type="button" {...closeProps}>
       {children}
     </button>
   );
@@ -119,37 +121,37 @@ function SheetContent({
   if (!mounted || !open) return null;
 
   return createPortal(
-    <div className='site-sheet' data-side={side}>
+    <div className="site-sheet" data-side={side}>
       <button
-        type='button'
-        className='site-sheet__overlay'
-        data-state='open'
-        aria-label='Close menu'
+        type="button"
+        className="site-sheet__overlay"
+        data-state="open"
+        aria-label="Close menu"
         onClick={() => setOpen(false)}
       />
       <div
-        role='dialog'
-        aria-modal='true'
+        role="dialog"
+        aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         data-side={side}
-        data-state='open'
+        data-state="open"
         className={cn('site-sheet__content', className)}
       >
         {children}
         {showCloseButton ? (
           <button
-            type='button'
-            className='site-sheet__close'
-            aria-label='Close menu'
+            type="button"
+            className="site-sheet__close"
+            aria-label="Close menu"
             onClick={() => setOpen(false)}
           >
-            <FiX aria-hidden='true' />
+            <FiX aria-hidden="true" />
           </button>
         ) : null}
       </div>
     </div>,
-    document.body,
+    document.body
   );
 }
 
@@ -160,7 +162,11 @@ function SheetHeader({ className, ...props }) {
 function SheetTitle({ className, ...props }) {
   const { titleId } = useSheet();
   return (
-    <h2 id={titleId} className={cn('site-sheet__title', className)} {...props} />
+    <h2
+      id={titleId}
+      className={cn('site-sheet__title', className)}
+      {...props}
+    />
   );
 }
 

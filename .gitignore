@@ -37,6 +37,10 @@ Thumbs.db
 
 # agent tooling
 .claude/
+.agents/
+.worktreeinclude
+AGENTS.md
+CLAUDE.md
 
 # private working notes
 docs/

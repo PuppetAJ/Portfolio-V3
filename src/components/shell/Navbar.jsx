@@ -23,10 +23,6 @@ const sectionLinks = [
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
-/**
- * Docked = in-hero, no extra frame.
- * Undocked = bordered floating bar (scroll, or hamburger / <800px).
- */
 export default function Navbar(props) {
   const { className = '' } = props ?? {};
   const [undocked, setUndocked] = useState(false);

@@ -1,5 +1,3 @@
-/* Page container, stacking contexts and the screen-reader helper. */
-
 .site-container {
   width: 100%;
   max-width: var(--page-max);
@@ -8,7 +6,6 @@
   min-width: 0;
 }
 
-/* Wider screens need less clearance to read as separated from the brackets. */
 @media (min-width: 800px) {
   :root {
     --nav-drop: 0.18rem;

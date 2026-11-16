@@ -10,9 +10,7 @@ export function applyTheme(light) {
   document.documentElement.classList.toggle('light', light);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, light ? 'light' : 'dark');
-  } catch {
-    // private mode
-  }
+  } catch {}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
     meta.setAttribute('content', light ? LIGHT_THEME_COLOR : DARK_THEME_COLOR);

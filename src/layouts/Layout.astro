@@ -6,8 +6,6 @@ const {
   description = 'Adrian Jimenez is a full-stack developer in Atlanta, GA, building PERN and MERN applications and running them on Kubernetes.',
 } = Astro.props;
 
-// og:image and canonical need absolute URLs, so they only render once `site`
-// is set in astro.config.mjs.
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const ogImage =
   Astro.site && new URL('/resources/images/profile.jpg', Astro.site);

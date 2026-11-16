@@ -2,7 +2,6 @@
 
 import DecryptedText from '@components/vendor/decrypted-text.jsx';
 
-/** Decrypting heading used inside existing h1/h3 shells. */
 export default function DecryptHeading({
   text,
   delay = 180,

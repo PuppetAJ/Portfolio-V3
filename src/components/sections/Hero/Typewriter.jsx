@@ -16,11 +16,6 @@ const DELETE_MS = 34;
 const HOLD_MS = 1500;
 const GAP_MS = 280;
 
-/**
- * Cycling role typewriter — lavender text, block caret.
- * A hidden copy of the longest role reserves width/height so shorter
- * phrases (and wrapping on small screens) don't shove the layout around.
- */
 export default function HeroTypewriter() {
   const [text, setText] = useState('');
   const [roleIndex, setRoleIndex] = useState(0);

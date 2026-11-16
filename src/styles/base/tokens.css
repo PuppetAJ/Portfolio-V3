@@ -1,5 +1,3 @@
-/* Design tokens for both themes. */
-
 :root {
   --bg: #0c0d0f;
   --bg-deep: #0a0a0c;
@@ -9,7 +7,6 @@
   --ink: #e5e7eb;
   --ink-muted: #acb0b9;
   --ink-dim: #8a8e99;
-  /* Separators inside a line of text should recede to the rule colour. */
   --ink-sep: var(--line-strong);
   --accent: #b58cf8;
   --accent-ink: #d0b4fd;
@@ -23,13 +20,9 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --page-max: 72rem;
   --page-gutter: clamp(1.35rem, 5.5vw, 6.25rem);
-  /* Nav sits closer to the top than the page gutter — gutters are for sides. */
   --nav-top: clamp(0.85rem, 1.8vw, 1.35rem);
-  /* Hero corner brackets hug the viewport, not the content gutter. */
   --frame-inset: clamp(1.15rem, 3.2vw, 3.25rem);
-  /* Undocked nav clears the corner brackets; docked nav sits flush with them. */
   --nav-drop: clamp(0.3rem, 0.7vw, 0.45rem);
-  /* 4px spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -42,14 +35,12 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  /* Tracking: tight on large display, slightly open on small caps */
   --track-display: -0.02em;
   --track-outline: -0.02em;
   --track-title: -0.02em;
   --track-tight: 0.04em;
   --track-label: 0.08em;
   --track-meta: 0.12em;
-  /* Type scale. Two mono sizes only, so meta text never drifts apart. */
   --fs-h2: clamp(2.1rem, 4vw, 3rem);
   --fs-h3: clamp(1.6rem, 2.6vw, 2.15rem);
   --fs-lede: 1.125rem;

@@ -11,8 +11,6 @@ const DARK = {
   opacity: 0.12,
 };
 
-// Contours are premultiplied against the page, so light mode needs both a
-// darker palette and more alpha to read against paper.
 const LIGHT = {
   lowColor: '#c9ccd4',
   midColor: '#767b88',

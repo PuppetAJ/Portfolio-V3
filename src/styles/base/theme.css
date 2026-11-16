@@ -1,5 +1,3 @@
-/* Tailwind theme bridge: exposes the design tokens as Tailwind utilities. */
-
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Outfit', 'Inter', sans-serif;

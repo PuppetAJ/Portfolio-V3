@@ -35,9 +35,6 @@ function readParts() {
   };
 }
 
-/**
- * Live Eastern-time readout for Atlanta.
- */
 export default function HeroClock({ className = '' } = {}) {
   const [stamp, setStamp] = useState(readParts);
 

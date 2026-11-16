@@ -1,6 +1,3 @@
-/* Ported from React Bits Target Cursor:
-   https://reactbits.dev/animations/target-cursor */
-
 .target-cursor-wrapper {
   position: fixed;
   top: 0;

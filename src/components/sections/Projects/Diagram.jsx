@@ -182,11 +182,6 @@ const defaultEdgeOptions = {
   labelBgPadding: [5, 3],
 };
 
-/**
- * Pannable architecture canvas. Page scroll stays on the wheel;
- * drag pans the figure.
- * @param {{ diagram: 'chunkd' | 'ecommerce' }} props
- */
 export default function ProjectDiagram({ diagram }) {
   const spec = DIAGRAMS[diagram] ?? DIAGRAMS.chunkd;
   const nodes = useMemo(() => spec.nodes, [spec]);

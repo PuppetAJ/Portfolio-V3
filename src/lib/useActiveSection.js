@@ -7,10 +7,6 @@ export const SECTIONS = [
   { id: 'contact', index: '04', label: 'Contact' },
 ];
 
-/**
- * Scroll spy that treats the top of the page as Hero (01).
- * @returns {string}
- */
 export function useActiveSection() {
   const [activeId, setActiveId] = useState('landing');
 

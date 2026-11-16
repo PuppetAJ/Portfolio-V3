@@ -1,5 +1,3 @@
-/* About: identity, timeline and the skills carousel. */
-
 .site-section {
   scroll-margin-top: 6rem;
   padding-block: var(--space-20) var(--space-8);
@@ -574,7 +572,6 @@
   }
 }
 
-/* A foreground tier so the carousel is not one flat wall of logos. */
 .about-stack__item.is-core .about-stack__icon {
   color: color-mix(in srgb, var(--ink) 78%, transparent);
 }

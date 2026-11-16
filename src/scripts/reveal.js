@@ -63,7 +63,6 @@ const revealObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll('[data-reveal-group]').forEach((group) => {
-  // Already in view on load: show instantly so nothing animates in behind the reader.
   if (group.getBoundingClientRect().top < window.innerHeight * 0.38) {
     revealGroup(group, false);
     return;

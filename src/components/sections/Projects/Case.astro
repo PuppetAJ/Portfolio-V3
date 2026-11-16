@@ -1,6 +1,6 @@
 ---
 import ProjectFigure from '@components/sections/Projects/Figure.jsx';
-import DecryptHeading from '@components/common/DecryptHeading.jsx';
+import DecryptedText from '@components/vendor/decrypted-text.jsx';
 import {
   FiArrowUpRight,
   FiBox,
@@ -50,7 +50,7 @@ const {
       {subtitle}
     </p>
     <h3 class="work-case__title">
-      <DecryptHeading client:visible text={title} delay={220} />
+      <DecryptedText client:visible text={title} delay={220} />
     </h3>
     <p class="work-case__lede t-lede" data-reveal set:html={lede} />
 

@@ -1,5 +1,8 @@
 'use client';
 
+// Ported from React Bits Target Cursor:
+// https://reactbits.dev/animations/target-cursor
+
 import { useEffect, useRef, useCallback, useMemo, useState } from 'react';
 import { gsap } from 'gsap';
 import '@styles/components/target-cursor.css';

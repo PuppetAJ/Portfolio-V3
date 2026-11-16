@@ -63,7 +63,9 @@ const revealObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll('[data-reveal-group]').forEach((group) => {
-  if (group.getBoundingClientRect().top < window.innerHeight * 0.38) {
+  const inViewOnLoad =
+    group.getBoundingClientRect().top < window.innerHeight * 0.38;
+  if (inViewOnLoad) {
     revealGroup(group, false);
     return;
   }

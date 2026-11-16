@@ -25,14 +25,14 @@ const sectionLinks = [
 
 export default function Navbar(props) {
   const { className = '' } = props ?? {};
-  const [undocked, setUndocked] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [light, setLight] = useState(false);
   const activeId = useActiveSection();
 
   useEffect(() => {
     const sync = () => {
-      setUndocked(window.scrollY > 48 || window.innerWidth < 800);
+      setCompact(window.scrollY > 48 || window.innerWidth < 800);
     };
     sync();
     window.addEventListener('scroll', sync, { passive: true });
@@ -55,7 +55,7 @@ export default function Navbar(props) {
       <header
         className={cn(
           'site-nav site-nav--hero pointer-events-auto',
-          undocked && 'is-compact'
+          compact && 'is-compact'
         )}
       >
         <div className="site-nav__inner">

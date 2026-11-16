@@ -12,7 +12,8 @@ export function useActiveSection() {
 
   useEffect(() => {
     const spy = () => {
-      if (window.scrollY < 72) {
+      const atPageTop = window.scrollY < 72;
+      if (atPageTop) {
         setActiveId('landing');
         return;
       }

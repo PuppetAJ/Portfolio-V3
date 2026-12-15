@@ -1,0 +1,89 @@
+---
+import { FiArrowUp } from 'react-icons/fi';
+import { SOCIAL_LINKS } from '@lib/socials.jsx';
+
+const year = new Date().getFullYear();
+
+const nav = [
+  { index: '// 01', label: 'Home', href: '#landing' },
+  { index: '// 02', label: 'About', href: '#about' },
+  { index: '// 03', label: 'Work', href: '#projects' },
+  { index: '// 04', label: 'Contact', href: '#contact' },
+];
+
+const built = ['Astro', 'React', 'Tailwind', 'GSAP', 'Motion'];
+---
+
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <div class="site-footer__brand-head">
+          <span class="site-nav__mark">AJ</span>
+          <div>
+            <p class="site-footer__name">Adrian Jimenez</p>
+            <p class="site-footer__role">Full-stack developer</p>
+          </div>
+        </div>
+        <p class="site-footer__bio">
+          Full-stack work in React and Node, from APIs to high-frame-rate
+          interfaces. Based in Atlanta, GA.
+        </p>
+        <ul class="site-footer__socials">
+          {
+            SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              <li>
+                <a
+                  class="site-footer__soc cursor-target"
+                  href={href}
+                  target={href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                  aria-label={label}
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer">
+        <p class="site-footer__kicker">Navigation</p>
+        <ul>
+          {
+            nav.map(({ index, label, href }) => (
+              <li>
+                <a class="cursor-target" href={href}>
+                  <span class="idx">{index}</span>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__meta">
+        <p class="site-footer__kicker">Built with</p>
+        <ul class="site-footer__stack">
+          {built.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="site-footer__top cursor-target" href="#landing">
+          <span class="site-footer__top-icon" aria-hidden="true">
+            <FiArrowUp />
+          </span>
+          Back to top
+        </a>
+      </div>
+    </div>
+
+    <div class="site-footer__bar">
+      <p>© {year} Adrian Jimenez</p>
+      <p class="site-footer__status">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        Open to opportunities
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,32 +1,164 @@
 ---
-import '../styles/global.css';
+import '@styles/foundation.css';
 
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Adrian Jimenez is a full-stack developer in Atlanta, GA, building PERN and MERN applications and running them on Kubernetes.',
+} = Astro.props;
+
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const ogImage =
+  Astro.site && new URL('/resources/images/profile.jpg', Astro.site);
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang="en">
   <head>
-    <meta charset='UTF-8' />
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Adrian Jimenez" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0d0f" />
+
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Jimenez" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {ogImage && <meta property="og:image" content={ogImage.href} />}
     <meta
-      name='description'
-      content='Adrian Jimenez | Full-Stack Web Developer'
+      name="twitter:card"
+      content={ogImage ? 'summary_large_image' : 'summary'}
     />
-    <meta
-      name='keywords'
-      content='HTML, CSS, JavaScript, Web Development, Full-Stack, Software Engineer'
-    />
-    <meta name='author' content='Adrian Jimenez' />
-    <meta name='viewport' content='width=device-width' />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage.href} />}
     <link
-      rel='icon'
-      type='image/svg+xml'
-      href='/resources/Favicon/favicon.ico'
+      rel="icon"
+      href="/resources/favicon/favicon.svg"
+      type="image/svg+xml"
     />
-    <meta name='generator' content={Astro.generator} />
+    <link rel="icon" href="/resources/favicon/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var stored = localStorage.getItem('theme');
+          var light =
+            stored === 'light' ||
+            (stored !== 'dark' &&
+              window.matchMedia('(prefers-color-scheme: light)').matches);
+          if (light) {
+            root.classList.add('light');
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute('content', '#fafbfc');
+          }
+        } catch (e) {}
+        root.classList.add('nav-booting');
+        root.classList.add('page-wiping');
+
+        var sync = function () {
+          root.classList.toggle(
+            'nav-compact',
+            window.scrollY > 48 || window.innerWidth < 800
+          );
+        };
+        sync();
+        window.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        window.addEventListener('pageshow', sync);
+
+        var navDone = false;
+        var finishNav = function () {
+          if (navDone) return;
+          navDone = true;
+          sync();
+          root.classList.remove('nav-booting');
+        };
+
+        var wiped = false;
+        var pctEl = null;
+        var pctRaf = 0;
+        var setPct = function (n) {
+          if (!pctEl) return;
+          pctEl.textContent = n + '%';
+        };
+        var tickPct = function () {
+          if (wiped) return;
+          var t = Math.min(1, (performance.now() - origin) / 1320);
+          var eased = 1 - Math.pow(1 - t, 2.35);
+          setPct(Math.max(1, Math.min(99, Math.round(1 + eased * 98))));
+          pctRaf = requestAnimationFrame(tickPct);
+        };
+        var startWipe = function () {
+          if (wiped) return;
+          wiped = true;
+          cancelAnimationFrame(pctRaf);
+          setPct(100);
+          finishNav();
+          root.classList.add('page-ready');
+          root.classList.remove('page-wiping');
+        };
+
+        window.addEventListener('pageshow', function (event) {
+          if (!event.persisted) return;
+          wiped = true;
+          finishNav();
+          root.classList.remove('page-wiping');
+          root.classList.add('page-ready');
+          root.classList.add('page-wipe-done');
+        });
+
+        var origin = performance.now();
+        var MIN = 640;
+        var tryStart = function () {
+          if (performance.now() - origin >= MIN) startWipe();
+        };
+
+        window.addEventListener('load', tryStart);
+        window.addEventListener('topo:ready', tryStart);
+        setTimeout(tryStart, MIN);
+        setTimeout(startWipe, 1500);
+
+        document.addEventListener('DOMContentLoaded', function () {
+          pctEl = document.querySelector('.page-wipe__pct');
+          setPct(1);
+          tickPct();
+          var last = document.querySelector('.page-wipe__sheet--c');
+          if (!last) return;
+          last.addEventListener('transitionend', function (event) {
+            if (event.target !== last) return;
+            if (
+              event.propertyName !== 'transform' &&
+              event.propertyName !== 'opacity'
+            )
+              return;
+            root.classList.add('page-wipe-done');
+          });
+        });
+      })();
+    </script>
   </head>
-  <body class='font-mulish'>
+  <body>
+    <div class="page-wipe" aria-hidden="true">
+      <span class="page-wipe__sheet page-wipe__sheet--a">
+        <span class="page-wipe__shimmer">
+          <span class="page-wipe__pct">1%</span>
+          <span class="page-wipe__shimmer-bar"></span>
+        </span>
+      </span>
+      <span class="page-wipe__sheet page-wipe__sheet--b"></span>
+      <span class="page-wipe__sheet page-wipe__sheet--c"></span>
+    </div>
     <slot />
   </body>
 </html>

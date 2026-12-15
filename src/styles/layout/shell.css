@@ -1,0 +1,56 @@
+.site-container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+  min-width: 0;
+}
+
+@media (min-width: 800px) {
+  :root {
+    --nav-drop: 0.18rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-max: 80rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --page-max: 90rem;
+  }
+
+  .page-wipe__sheet--a::after {
+    background-size: 180px 180px;
+  }
+
+  .page-wipe__sheet--b::after {
+    background-size: 260px 260px;
+  }
+
+  .page-wipe__sheet--c::after {
+    background-size: 320px 320px;
+  }
+}
+
+.site-main,
+.site-hero,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

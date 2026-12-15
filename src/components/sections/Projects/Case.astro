@@ -1,0 +1,119 @@
+---
+import ProjectFigure from '@components/sections/Projects/Figure.jsx';
+import DecryptedText from '@components/vendor/decrypted-text.jsx';
+import {
+  FiArrowUpRight,
+  FiBox,
+  FiCreditCard,
+  FiDatabase,
+  FiLayers,
+  FiLock,
+  FiLogIn,
+} from 'react-icons/fi';
+
+const metricIcons = new Map([
+  ['Services', FiLayers],
+  ['Auth', FiLock],
+  ['Editor', FiBox],
+  ['Checkout', FiCreditCard],
+  ['Postgres', FiDatabase],
+  ['Google', FiLogIn],
+]);
+
+const { project, flip = false } = Astro.props;
+const {
+  kicker,
+  title,
+  subtitle,
+  lede,
+  metrics,
+  points,
+  stack,
+  github,
+  live,
+  diagram,
+  cover,
+  coverAlt,
+  mark,
+} = project;
+---
+
+<article
+  class:list={['work-case', flip && 'work-case--flip']}
+  id={project.id}
+  data-reveal-group
+>
+  <div class="work-case__copy">
+    <p class="work-case__kicker" data-reveal>
+      <span class="idx">{kicker}</span>
+      <span class="sep" aria-hidden="true">|</span>
+      {subtitle}
+    </p>
+    <h3 class="work-case__title">
+      <DecryptedText client:visible text={title} delay={220} />
+    </h3>
+    <p class="work-case__lede t-lede" data-reveal set:html={lede} />
+
+    <div class="work-case__spec-slot" data-reveal="block">
+      <div class="glass-panel work-case__spec-panel">
+        <dl class="work-case__spec">
+          {
+            metrics.map((item) => {
+              const Icon = metricIcons.get(item.label);
+              return (
+                <div class="work-case__spec-row">
+                  <dt>
+                    {Icon ? (
+                      <span class="contact-spec__box" aria-hidden="true">
+                        <Icon className="contact-spec__icon" />
+                      </span>
+                    ) : null}
+                    {item.label}
+                  </dt>
+                  <dd>{item.value}</dd>
+                </div>
+              );
+            })
+          }
+        </dl>
+      </div>
+    </div>
+
+    <ul class="work-case__points" data-reveal>
+      {points.map((point) => <li class="t-body">{point}</li>)}
+    </ul>
+  </div>
+
+  <div class="work-case__media" data-reveal="block">
+    <ProjectFigure
+      client:visible
+      diagram={diagram}
+      title={title}
+      cover={cover}
+      coverAlt={coverAlt}
+      mark={mark}
+      kicker={subtitle}
+    />
+
+    <ul class="work-case__stack">
+      {stack.map((item) => <li class="cursor-target">{item}</li>)}
+    </ul>
+
+    <div class="work-case__links">
+      <a class="cursor-target" href={github} target="_blank" rel="noreferrer">
+        GitHub repo
+        <FiArrowUpRight aria-hidden="true" />
+      </a>
+      {
+        live ? (
+          <a class="cursor-target" href={live} target="_blank" rel="noreferrer">
+            Live
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+        ) : (
+          <span>Live soon</span>
+        )
+      }
+    </div>
+  </div>
+</article>

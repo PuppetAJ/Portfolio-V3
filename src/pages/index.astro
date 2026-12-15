@@ -1,17 +1,29 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar/Navbar';
-import Hero from '../components/Hero/Hero';
+import Layout from '@layouts/Layout.astro';
+import TargetCursor from '@components/shell/TargetCursor.jsx';
+import Navbar from '@components/shell/Navbar.jsx';
+import Hero from '@components/sections/Hero.astro';
+import SocialSidebar from '@components/shell/SocialSidebar.jsx';
+import ScrollRail from '@components/shell/ScrollRail.jsx';
+import About from '@components/sections/About.astro';
+import Projects from '@components/sections/Projects.astro';
+import Contact from '@components/sections/Contact.astro';
+import Footer from '@components/sections/Footer.astro';
 ---
-<Layout title="Adrian Jimenez | Full Stack Web Developer">
-  <>
-    <header class="head" id="landing">
-      <Navbar client:load />
-      <Hero client:only="react" /> 
-    </header>
-    <main>
 
-    </main>
-  </>
+<Layout title="Adrian Jimenez | Full-Stack Web Developer">
+  <TargetCursor client:only="react" hoverDuration={0.35} />
+  <Navbar client:load />
+  <Hero />
+
+  <main class="site-main content-body">
+    <SocialSidebar client:load />
+    <ScrollRail client:load />
+    <About />
+    <Projects />
+    <Contact />
+    <Footer />
+  </main>
+
+  <script src="../scripts/reveal.js"></script>
 </Layout>
-

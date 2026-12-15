@@ -1,0 +1,102 @@
+.site-hero h1 astro-island,
+.work-head astro-island {
+  display: contents;
+}
+
+.decrypted-text {
+  display: inline;
+  white-space: pre-wrap;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.decrypted-text.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .decrypted-text {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.site-hero h1 .decrypted-text {
+  display: block;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.decrypted-text__char.is-encrypted {
+  color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.site-hero__family .decrypted-text__char.is-encrypted {
+  opacity: 0.42;
+  color: inherit;
+}
+
+.decrypted-text__char.is-italic {
+  font-family: var(--sans);
+  font-style: italic;
+  font-weight: 500;
+}
+
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal].is-visible {
+  animation: reveal-bloom 1.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-reveal='block'].is-visible {
+  animation-name: reveal-bloom-block;
+}
+
+[data-reveal].is-visible.is-instant {
+  animation: none;
+  opacity: 1;
+  filter: none;
+}
+
+@keyframes reveal-bloom {
+  0% {
+    opacity: 0;
+    filter: brightness(1.28) drop-shadow(0 0 16px rgb(237 237 234 / 0.32));
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.16) drop-shadow(0 0 22px rgb(237 237 234 / 0.22));
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes reveal-bloom-block {
+  0% {
+    opacity: 0;
+    filter: brightness(1.05);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    animation: none;
+    filter: none;
+  }
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+  }
+}

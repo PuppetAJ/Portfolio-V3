@@ -1,24 +1,41 @@
-# build output
 dist/
 
-# generated types
 .astro/
 
-# dependencies
 node_modules/
 
-# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+.vercel
+.netlify
+.cache/
+.output/
+
 .DS_Store
 
-# jetbrains setting folder
+*.local
+*.swp
+Thumbs.db
+
 .idea/
+
+.claude/
+.agents/
+.worktreeinclude
+AGENTS.md
+CLAUDE.md
+
+docs/
+
+*.pdf
+public/resources/PDF/
+
+!public/resources/resume/
+!public/resources/resume/*.pdf

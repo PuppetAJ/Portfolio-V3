@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      build-tooling:
+        patterns:
+          - astro
+          - '@astrojs/*'
+          - vite
+          - '@tailwindcss/*'
+          - tailwindcss
+          - eslint
+          - 'eslint-plugin-*'
+          - 'prettier*'
+        update-types: [minor, patch]
+      patch:
+        update-types: [patch]
+      minor:
+        update-types: [minor]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
